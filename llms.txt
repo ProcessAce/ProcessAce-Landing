@@ -1,0 +1,27 @@
+# ProcessAce
+
+> ProcessAce Solutions SpA es una empresa chilena de software. PPI ayuda a documentar y mejorar procesos. PDMS permite comparar datos entre documentos y revisar discrepancias.
+
+## Español
+
+- [ProcessAce Process Intelligence (PPI)](https://processace.com/): Convierte entrevistas y documentos en diagramas BPMN, matrices RACI y mapas SIPOC con IA.
+- [Ejemplo de PPI](https://processace.com/#ejemplo): Compara alternativas para aprobar compras.
+- [Preguntas sobre PPI](https://processace.com/#faq): Cómo documentar procesos y priorizar la automatización.
+- [ProcessAce Document Management System (PDMS)](https://processace.com/pdms/): Extrae y valida datos de documentos empresariales con revisión humana.
+- [Ejemplo de PDMS](https://processace.com/pdms/#ejemplo): Compara bultos entre una lista de empaque y un conocimiento de embarque.
+- [Preguntas sobre PDMS](https://processace.com/pdms/#faq): Cómo revisar discrepancias y reutilizar datos validados.
+- [Sobre ProcessAce](https://processace.com/empresa/): Empresa, productos y solicitudes de demostración.
+- [Privacidad](https://processace.com/privacidad/)
+- [Términos de uso](https://processace.com/terminos/)
+
+## English
+
+- [ProcessAce Process Intelligence (PPI)](https://processace.com/en/): Turn interviews and documents into BPMN diagrams, RACI matrices and SIPOC maps with AI.
+- [PPI example](https://processace.com/en/#ejemplo): Compare purchase approval workflows.
+- [PPI FAQ](https://processace.com/en/#faq): Document processes and prioritize automation.
+- [ProcessAce Document Management System (PDMS)](https://processace.com/en/pdms/): Extract and validate business document data with human review.
+- [PDMS example](https://processace.com/en/pdms/#ejemplo): Compare package counts on a packing list and a bill of lading.
+- [PDMS FAQ](https://processace.com/en/pdms/#faq): Resolve discrepancies and reuse validated data.
+- [About ProcessAce](https://processace.com/en/about/): Chilean software company, products and demo requests.
+- [Privacy](https://processace.com/en/privacy/)
+- [Terms of use](https://processace.com/en/terms/)

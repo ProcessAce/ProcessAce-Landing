@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inteligencia de procesos (PPI) | ProcessAce</title>
-  <meta name="description" content="Convierte entrevistas y documentos en mapas de proceso. Compara mejoras y mide su impacto con tu equipo.">
+  <title>Inteligencia y documentación de procesos con IA | ProcessAce PPI</title>
+  <meta name="description" content="Convierte entrevistas y documentos en diagramas BPMN, matrices RACI y mapas SIPOC con IA. Compara escenarios y decide qué automatizar con ProcessAce PPI.">
   <link rel="alternate" hreflang="es" href="https://processace.com/">
   <link rel="alternate" hreflang="en" href="https://processace.com/en/">
   <link rel="alternate" hreflang="x-default" href="https://processace.com/">
@@ -31,12 +31,70 @@
   <link rel="stylesheet" href="/styles/styles.css">
   <script defer src="/scripts/site.js"></script>
   <script defer src="/scripts/landing.js"></script>
+  <meta name="robots" content="max-image-preview:large">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://processace.com/#organization",
+      "@type": "Organization",
+      "name": "ProcessAce",
+      "legalName": "ProcessAce Solutions SpA",
+      "url": "https://processace.com/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "CL"
+      }
+    },
+    {
+      "@id": "https://processace.com/#website",
+      "@type": "WebSite",
+      "name": "ProcessAce",
+      "url": "https://processace.com/",
+      "publisher": {
+        "@id": "https://processace.com/#organization"
+      },
+      "inLanguage": [
+        "es",
+        "en"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://processace.com/#page",
+      "url": "https://processace.com/",
+      "name": "Inteligencia y documentación de procesos con IA | ProcessAce PPI",
+      "description": "Convierte entrevistas y documentos en diagramas BPMN, matrices RACI y mapas SIPOC con IA. Compara escenarios y decide qué automatizar con ProcessAce PPI.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://processace.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://processace.com/#software"
+      }
+    },
+    {
+      "@id": "https://processace.com/#software",
+      "@type": "SoftwareApplication",
+      "name": "ProcessAce Process Intelligence",
+      "alternateName": "PPI",
+      "applicationCategory": "BusinessApplication",
+      "description": "Convierte entrevistas y documentos en diagramas BPMN, matrices RACI y mapas SIPOC con IA. Compara escenarios y decide qué automatizar con ProcessAce PPI.",
+      "url": "https://processace.com/",
+      "publisher": {
+        "@id": "https://processace.com/#organization"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 <a class="skip" href="#contenido">Ir al contenido</a>
 <header>
   <a class="logo" href="/"><img src="/assets/processace-logo-white.png" width="42" height="42" alt="">ProcessAce</a>
-  <nav aria-label="Productos"><a href="/ppi/" aria-current="page">PPI</a><a href="/pdms/">PDMS</a></nav>
+  <nav aria-label="Productos"><a href="/" aria-current="page">PPI</a><a href="/pdms/">PDMS</a></nav>
   <a class="language" href="/en/" hreflang="en" aria-label="Cambiar a inglés" title="Cambiar a inglés">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>EN
   </a>
@@ -177,6 +235,22 @@
 </div>
 </div></section>
 
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Preguntas frecuentes</h2>
+  <details>
+    <summary>¿Cómo convierte PPI una entrevista en un diagrama BPMN?</summary>
+    <p>ProcessAce Process Intelligence (PPI) usa IA para proponer un primer mapa a partir de la transcripción. Tu equipo revisa el orden de las tareas, las decisiones y las excepciones antes de validar el diagrama.</p>
+  </details>
+  <details>
+    <summary>¿Cuándo conviene usar BPMN, RACI o SIPOC?</summary>
+    <p>Usa BPMN para seguir el flujo de trabajo, RACI para aclarar quién ejecuta, aprueba, asesora o recibe información, y SIPOC para identificar proveedores, entradas, proceso, salidas y clientes.</p>
+  </details>
+  <details>
+    <summary>¿Cómo puedo decidir qué automatizar primero?</summary>
+    <p>Compara el tiempo y los riesgos del proceso actual con los de una alternativa. En el <a href="#ejemplo">ejemplo de compras</a>, el equipo evalúa qué pasaría si solo los montos altos necesitaran una segunda revisión. Luego mide el resultado en un piloto.</p>
+  </details>
+</section>
+
 <section id="contacto" class="pair mist">
   <div><small>Solicitar demo · PPI</small><h2>¿Qué proceso quieres mejorar?</h2><p>Muéstranos dónde se detiene el trabajo. En la demo veremos cómo documentar ese flujo y comparar alternativas.</p></div>
   <form class="panel" action="https://api.web3forms.com/submit" method="post">
@@ -202,9 +276,9 @@
 <footer>
   <div class="foot">
     <div><a class="logo" href="/"><img src="/assets/processace-logo-white.png" width="42" height="42" alt="">ProcessAce</a><p>Procesos y documentos</p></div>
-    <div><b>Productos</b><a href="/ppi/" aria-current="page">PPI</a><a href="/pdms/">PDMS</a></div>
-    <div><b>Explorar</b><a href="#como">Cómo funciona</a><a href="#casos">Casos de uso</a><a href="#planes">Planes</a></div>
-    <div><b>Contacto</b><a href="#contacto">Solicitar demo</a></div>
+    <div><b>Productos</b><a href="/" aria-current="page">PPI</a><a href="/pdms/">PDMS</a></div>
+    <div><b>Explorar</b><a href="#como">Cómo funciona</a><a href="#casos">Casos de uso</a><a href="#planes">Planes</a><a href="#faq">Preguntas frecuentes</a></div>
+    <div><b>Contacto</b><a href="/empresa/">Sobre ProcessAce</a><a href="#contacto">Solicitar demo</a></div>
   </div>
   <div class="fine">
     <span>© 2026 ProcessAce Solutions</span>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gestión documental (PDMS) | ProcessAce</title>
-  <meta name="description" content="Compara los datos extraídos con el documento original y corrige diferencias antes de aprobar cada registro.">
+  <title>Procesamiento y validación documental con IA | ProcessAce PDMS</title>
+  <meta name="description" content="Extrae datos de facturas, listas de empaque y documentos de transporte con ProcessAce PDMS. Compara cantidades y pesos con los originales antes de aprobar.">
   <link rel="alternate" hreflang="es" href="https://processace.com/pdms/">
   <link rel="alternate" hreflang="en" href="https://processace.com/en/pdms/">
   <link rel="alternate" hreflang="x-default" href="https://processace.com/pdms/">
@@ -31,12 +31,70 @@
   <link rel="stylesheet" href="/styles/styles.css">
   <script defer src="/scripts/site.js"></script>
   <script defer src="/scripts/landing.js"></script>
+  <meta name="robots" content="max-image-preview:large">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://processace.com/#organization",
+      "@type": "Organization",
+      "name": "ProcessAce",
+      "legalName": "ProcessAce Solutions SpA",
+      "url": "https://processace.com/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "CL"
+      }
+    },
+    {
+      "@id": "https://processace.com/#website",
+      "@type": "WebSite",
+      "name": "ProcessAce",
+      "url": "https://processace.com/",
+      "publisher": {
+        "@id": "https://processace.com/#organization"
+      },
+      "inLanguage": [
+        "es",
+        "en"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://processace.com/pdms/#page",
+      "url": "https://processace.com/pdms/",
+      "name": "Procesamiento y validación documental con IA | ProcessAce PDMS",
+      "description": "Extrae datos de facturas, listas de empaque y documentos de transporte con ProcessAce PDMS. Compara cantidades y pesos con los originales antes de aprobar.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://processace.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://processace.com/pdms/#software"
+      }
+    },
+    {
+      "@id": "https://processace.com/pdms/#software",
+      "@type": "SoftwareApplication",
+      "name": "ProcessAce Document Management System",
+      "alternateName": "PDMS",
+      "applicationCategory": "BusinessApplication",
+      "description": "Extrae datos de facturas, listas de empaque y documentos de transporte con ProcessAce PDMS. Compara cantidades y pesos con los originales antes de aprobar.",
+      "url": "https://processace.com/pdms/",
+      "publisher": {
+        "@id": "https://processace.com/#organization"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 <a class="skip" href="#contenido">Ir al contenido</a>
 <header>
   <a class="logo" href="/"><img src="/assets/processace-logo-white.png" width="42" height="42" alt="">ProcessAce</a>
-  <nav aria-label="Productos"><a href="/ppi/">PPI</a><a href="/pdms/" aria-current="page">PDMS</a></nav>
+  <nav aria-label="Productos"><a href="/">PPI</a><a href="/pdms/" aria-current="page">PDMS</a></nav>
   <a class="language" href="/en/pdms/" hreflang="en" aria-label="Cambiar a inglés" title="Cambiar a inglés">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>EN
   </a>
@@ -170,6 +228,22 @@
 <p>Cuéntanos cuántas páginas procesas al mes, qué documentos recibes y qué validaciones necesita tu equipo.</p>
 <a class="btn" href="#contacto" data-interest="Cotización" aria-label="Solicitar cotización">Solicitar cotización →</a></section>
 
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Preguntas frecuentes</h2>
+  <details>
+    <summary>¿Qué documentos puedo comparar con PDMS?</summary>
+    <p>ProcessAce Document Management System (PDMS) usa IA para extraer datos de documentos empresariales. Puedes comparar las cantidades de una factura con una orden de compra o cruzar los pesos de una lista de empaque con un documento de transporte.</p>
+  </details>
+  <details>
+    <summary>¿Qué pasa si los datos no coinciden?</summary>
+    <p>En el <a href="#ejemplo">ejemplo de embarque</a>, la lista de empaque indica 48 bultos y el conocimiento de embarque registra 46. PDMS señala la diferencia para que una persona revise ambos originales y decida qué valor aprobar.</p>
+  </details>
+  <details>
+    <summary>¿Puedo reutilizar los datos aprobados?</summary>
+    <p>Sí. Puedes preparar una lista de empaque consolidada con los campos validados, comprobar que esté completa y revisar el borrador antes de compartirlo.</p>
+  </details>
+</section>
+
 <section id="contacto" class="pair mist">
   <div><small>Solicitar demo · PDMS</small><h2>¿Qué documentos revisa tu equipo?</h2><p>Cuéntanos qué datos verificas y dónde aparecen diferencias. Prepararemos una demostración para tu caso.</p></div>
   <form class="panel" action="https://api.web3forms.com/submit" method="post">
@@ -195,9 +269,9 @@
 <footer>
   <div class="foot">
     <div><a class="logo" href="/"><img src="/assets/processace-logo-white.png" width="42" height="42" alt="">ProcessAce</a><p>Procesos y documentos</p></div>
-    <div><b>Productos</b><a href="/ppi/">PPI</a><a href="/pdms/" aria-current="page">PDMS</a></div>
-    <div><b>Explorar</b><a href="#como">Cómo funciona</a><a href="#casos">Casos de uso</a><a href="#planes">Cotización</a></div>
-    <div><b>Contacto</b><a href="#contacto">Solicitar demo</a></div>
+    <div><b>Productos</b><a href="/">PPI</a><a href="/pdms/" aria-current="page">PDMS</a></div>
+    <div><b>Explorar</b><a href="#como">Cómo funciona</a><a href="#casos">Casos de uso</a><a href="#planes">Cotización</a><a href="#faq">Preguntas frecuentes</a></div>
+    <div><b>Contacto</b><a href="/empresa/">Sobre ProcessAce</a><a href="#contacto">Solicitar demo</a></div>
   </div>
   <div class="fine">
     <span>© 2026 ProcessAce Solutions</span>

@@ -53,3 +53,29 @@ Al renovar las imágenes, incrementa la versión del nombre, actualiza las URL
 absolutas y el texto alternativo en ambos idiomas, sincroniza los alias de PPI y
 ejecuta `python3 _tools/test_social.py`. Tras publicar, revisa los enlaces en
 [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/).
+
+## SEO y descubrimiento
+
+Las páginas canónicas figuran en sitemap.xml y llms.txt. Conserva los enlaces
+internos a / y /en/ para PPI. Solo el selector de idioma de los alias enlaza
+a otro alias. Las páginas corporativas son /empresa/ y /en/about/.
+Actualiza la descripción visible, los metadatos y el JSON-LD de cada idioma
+en conjunto. Usa los mismos identificadores de empresa y producto en ambos.
+Los logotipos junto al nombre de la marca llevan alt vacío para evitar repetirlo.
+
+Antes de abrir un PR ejecuta desde la raíz del sitio con Python 3.10 o posterior
+
+```sh
+python3 _tools/sync.py --check
+python3 _tools/test_seo.py
+python3 _tools/test_social.py
+python3 _tools/test_site.py
+```
+
+Después del despliegue, verifica por HTTPS /robots.txt, /llms.txt y /sitemap.xml.
+Comprueba las diez URL canónicas y el JSON-LD publicado en validator.schema.org.
+Con acceso de propietario, envía https://processace.com/sitemap.xml a Google
+Search Console y Bing Webmaster Tools. Inspecciona las portadas, PDMS y la
+empresa en ambos idiomas. Comprueba el canonical seleccionado, la respuesta
+HTTP y la fecha del último rastreo. Solicita una nueva indexación si corresponde.
+No agregues tokens de verificación de ejemplo ni scripts de seguimiento.

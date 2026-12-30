@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Document Management (PDMS) | ProcessAce</title>
-  <meta name="description" content="Compare extracted data with the original document and resolve discrepancies before approving each record.">
+  <title>AI document processing and validation | ProcessAce PDMS</title>
+  <meta name="description" content="Extract data from invoices, packing lists and shipping documents with ProcessAce PDMS. Check quantities and weights against the originals before approval.">
   <link rel="alternate" hreflang="es" href="https://processace.com/pdms/">
   <link rel="alternate" hreflang="en" href="https://processace.com/en/pdms/">
   <link rel="alternate" hreflang="x-default" href="https://processace.com/pdms/">
@@ -31,12 +31,70 @@
   <link rel="stylesheet" href="/styles/styles.css">
   <script defer src="/scripts/site.js"></script>
   <script defer src="/scripts/landing.js"></script>
+  <meta name="robots" content="max-image-preview:large">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://processace.com/#organization",
+      "@type": "Organization",
+      "name": "ProcessAce",
+      "legalName": "ProcessAce Solutions SpA",
+      "url": "https://processace.com/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "CL"
+      }
+    },
+    {
+      "@id": "https://processace.com/#website",
+      "@type": "WebSite",
+      "name": "ProcessAce",
+      "url": "https://processace.com/",
+      "publisher": {
+        "@id": "https://processace.com/#organization"
+      },
+      "inLanguage": [
+        "es",
+        "en"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://processace.com/en/pdms/#page",
+      "url": "https://processace.com/en/pdms/",
+      "name": "AI document processing and validation | ProcessAce PDMS",
+      "description": "Extract data from invoices, packing lists and shipping documents with ProcessAce PDMS. Check quantities and weights against the originals before approval.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://processace.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://processace.com/pdms/#software"
+      }
+    },
+    {
+      "@id": "https://processace.com/pdms/#software",
+      "@type": "SoftwareApplication",
+      "name": "ProcessAce Document Management System",
+      "alternateName": "PDMS",
+      "applicationCategory": "BusinessApplication",
+      "description": "Extract data from invoices, packing lists and shipping documents with ProcessAce PDMS. Check quantities and weights against the originals before approval.",
+      "url": "https://processace.com/en/pdms/",
+      "publisher": {
+        "@id": "https://processace.com/#organization"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 <a class="skip" href="#contenido">Skip to content</a>
 <header>
   <a class="logo" href="/en/"><img src="/assets/processace-logo-white.png" width="42" height="42" alt="">ProcessAce</a>
-  <nav aria-label="Products"><a href="/en/ppi/">PPI</a><a href="/en/pdms/" aria-current="page">PDMS</a></nav>
+  <nav aria-label="Products"><a href="/en/">PPI</a><a href="/en/pdms/" aria-current="page">PDMS</a></nav>
   <a class="language" href="/pdms/" hreflang="es" aria-label="Switch to Spanish" title="Switch to Spanish">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>ES
   </a>
@@ -170,6 +228,22 @@
 <p>Tell us how many pages you process each month, which documents you receive and what checks your team needs.</p>
 <a class="btn" href="#contacto" data-interest="Quote" aria-label="Request a quote">Request a quote →</a></section>
 
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Frequently asked questions</h2>
+  <details>
+    <summary>Which documents can I compare with PDMS?</summary>
+    <p>ProcessAce Document Management System (PDMS) uses AI to extract data from business documents. You can compare invoice quantities with a purchase order or check weights on a packing list against a shipping document.</p>
+  </details>
+  <details>
+    <summary>What happens when the figures disagree?</summary>
+    <p>In the <a href="#ejemplo">shipment example</a>, the packing list shows 48 packages and the bill of lading shows 46. PDMS flags the discrepancy so a reviewer can check both originals and decide which value to approve.</p>
+  </details>
+  <details>
+    <summary>Can I reuse approved data?</summary>
+    <p>Yes. You can prepare a consolidated packing list from validated fields, check for missing information and review the draft before sharing it.</p>
+  </details>
+</section>
+
 <section id="contacto" class="pair mist">
   <div><small>Request a demo · PDMS</small><h2>Which documents does your team review?</h2><p>Tell us what data you check and where discrepancies occur. We’ll tailor the demo to your workflow.</p></div>
   <form class="panel" action="https://api.web3forms.com/submit" method="post">
@@ -195,9 +269,9 @@
 <footer>
   <div class="foot">
     <div><a class="logo" href="/en/"><img src="/assets/processace-logo-white.png" width="42" height="42" alt="">ProcessAce</a><p>Processes and documents</p></div>
-    <div><b>Products</b><a href="/en/ppi/">PPI</a><a href="/en/pdms/" aria-current="page">PDMS</a></div>
-    <div><b>Explore</b><a href="#como">How it works</a><a href="#casos">Use cases</a><a href="#planes">Quote</a></div>
-    <div><b>Contact</b><a href="#contacto">Request a demo</a></div>
+    <div><b>Products</b><a href="/en/">PPI</a><a href="/en/pdms/" aria-current="page">PDMS</a></div>
+    <div><b>Explore</b><a href="#como">How it works</a><a href="#casos">Use cases</a><a href="#planes">Quote</a><a href="#faq">Frequently asked questions</a></div>
+    <div><b>Contact</b><a href="/en/about/">About ProcessAce</a><a href="#contacto">Request a demo</a></div>
   </div>
   <div class="fine">
     <span>© 2026 ProcessAce Solutions</span>
