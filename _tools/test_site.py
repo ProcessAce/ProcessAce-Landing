@@ -25,10 +25,11 @@ def intercept(route):
 def check_page(page, path):
     page.goto(origin + path)
     page.wait_for_load_state("networkidle")
-    pdms = path == "/pdms/"
+    pdms = path.endswith("/pdms/")
+    english = path.startswith("/en/")
     if path == "/es/":
         assert page.url == origin + "/"
-    canonical = "https://processace.com" + ("/pdms/" if pdms else "/")
+    canonical = "https://processace.com" + ("/en" if english else "") + ("/pdms/" if pdms else "/")
     assert page.locator('link[rel=canonical]').get_attribute("href") == canonical
     assert page.evaluate("Array.from(document.links).every(a => !a.hash || a.pathname !== location.pathname || document.querySelector(a.hash))")
     for width in [1440, 1024, 921, 850, 768, 390, 320]:
@@ -51,11 +52,11 @@ def check_page(page, path):
     page.click("form button")
     assert page.locator("[name=consentimiento]").evaluate("e => e.validity.valueMissing")
     page.check("[name=consentimiento]")
-    for word in ["No pudimos", "Gracias"]:
+    for word in (["We couldn’t", "Thank you"] if english else ["No pudimos", "Gracias"]):
         page.click("form button")
         page.get_by_text(word, exact=False).wait_for(timeout=3000)
         assert expected in calls[-1]
-        assert "Contacto v1.0" in calls[-1]
+        assert ("Contact v1.0 EN" if english else "Contacto v1.0") in calls[-1]
         assert ("PDMS" if pdms else "PPI") in calls[-1]
     assert page.input_value("textarea") == ""
     print(path, "OK")
@@ -104,6 +105,40 @@ def check_preferences(page):
     print("Preferences and legal pages OK")
 
 
+def check_languages(page):
+    pairs = [("/", "/en/"), ("/ppi/", "/en/ppi/"), ("/pdms/", "/en/pdms/"),
+             ("/privacidad/", "/en/privacy/"), ("/terminos/", "/en/terms/")]
+    for es, en in pairs:
+        page.goto(origin + es)
+        for lang, target in [("en", en), ("es", es)]:
+            page.click("header .language")
+            assert page.url == origin + target
+            assert page.locator("html").get_attribute("lang") == lang
+            assert page.locator(".cookies").is_hidden()
+            for width in [1440, 1181, 1101, 1024, 921, 768, 421, 390, 320]:
+                page.set_viewport_size({"width": width, "height": 820})
+                page.evaluate("document.fonts.ready")
+                assert page.evaluate("document.documentElement.scrollWidth") <= width, (target, width)
+                assert page.locator("header").bounding_box()["height"] < 110, (target, width)
+            if lang == "en":
+                assert page.evaluate("""[...document.links].every(a =>
+                    a.origin !== location.origin || a.matches('.language') ||
+                    a.pathname.startsWith('/en/'))""")
+    page.goto(origin + "/en/privacy/#cookies")
+    page.click("header .language")
+    assert page.url == origin + "/privacidad/#cookies"
+    page.goto(origin + "/en/")
+    page.click("footer .preferences")
+    page.get_by_role("button", name="Accept", exact=True).click()
+    page.goto(origin + "/")
+    assert page.locator(".cookies").is_hidden()
+    page.goto(origin + "/en/pdms/")
+    page.click("footer .preferences")
+    page.get_by_role("button", name="Reject", exact=True).click()
+    assert not page.context.cookies()
+    print("Language switch, responsive navigation and shared preferences OK")
+
+
 with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:
     origin = f"http://127.0.0.1:{server.server_port}"
     Thread(target=server.serve_forever, daemon=True).start()
@@ -113,9 +148,10 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright()
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.route("**/*", intercept)
     check_preferences(page)
-    for path in ["/", "/ppi/", "/pdms/", "/es/"]:
+    check_languages(page)
+    for path in ["/", "/ppi/", "/pdms/", "/es/", "/en/", "/en/ppi/", "/en/pdms/"]:
         check_page(page, path)
     assert not errors, errors
-    assert len(calls) == 8
+    assert len(calls) == 14
     browser.close()
     server.shutdown()

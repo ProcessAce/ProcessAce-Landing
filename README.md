@@ -1,11 +1,15 @@
-# ProcessAce · Sitio en español
+# ProcessAce · Sitio en español e inglés
 
 GitHub Pages sirve HTML estático sin compilación. Se conserva el dominio de CNAME.
 
-- Edita PPI en index.html y ejecuta `python3 _tools/sync.py` para actualizar ppi/index.html.
-- PDMS se edita en pdms/index.html. La ruta histórica /es/ dirige a la portada.
+- Edita PPI en index.html y en/index.html. Ejecuta `python3 _tools/sync.py` para generar /ppi/ y /en/ppi/.
+- PDMS se edita en pdms/index.html y en/pdms/index.html. La ruta histórica /es/ dirige a la portada.
 - Estilos y comportamiento compartidos en styles/styles.css y scripts/landing.js.
 - Inter se sirve localmente en tres pesos con su licencia en assets/Inter-LICENSE.txt.
+
+## Idiomas
+
+Las páginas son estáticas. Actualiza ambas versiones cuando cambien el contenido, los formularios o los avisos legales. Las rutas /privacidad/ y /terminos/ corresponden a /en/privacy/ y /en/terms/. El selector utiliza enlaces directos y conserva las secciones con identificadores compartidos. La preferencia de cookies se comparte entre idiomas. No hay redirección automática por idioma del navegador.
 
 ## Revisión local
 

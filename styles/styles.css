@@ -359,7 +359,7 @@ header,nav,.actions,.top,.tabs,.callout {
 header {
   position: relative;
   z-index: 2;
-  gap: 5%;
+  gap: 3%;
   background: #142039;
   color: white;
   min-height: 80px;
@@ -893,4 +893,58 @@ body {
   .choices {
     margin-top: 12px;
   }
+}
+
+.language {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border: 1px solid #596984;
+  border-radius: 7px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.language svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.language:hover {
+  background: #223354;
+}
+@media (min-width: 921px) and (max-width: 1180px) {
+  header,header nav {
+    gap: 1.4vw;
+  }
+  header .logo {
+    font-size: 20px;
+    gap: 6px;
+  }
+  header .btn {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 420px) {
+  header {
+    gap: 4px;
+    padding-inline: 3%;
+  }
+  header .logo {
+    font-size: 16px;
+  }
+  header nav {
+    gap: 10px;
+  }
+  .language {
+    padding: 8px;
+  }
+  .language svg {
+    display: none;
+  }
+}
+.arrow {
+  font-weight: 700;
 }
