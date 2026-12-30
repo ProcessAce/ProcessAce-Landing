@@ -5,7 +5,7 @@ GitHub Pages sirve HTML estático sin compilación. Se conserva el dominio de CN
 - Edita PPI en index.html y ejecuta `python3 _tools/sync.py` para actualizar ppi/index.html.
 - PDMS se edita en pdms/index.html. La ruta histórica /es/ dirige a la portada.
 - Estilos y comportamiento compartidos en styles/styles.css y scripts/landing.js.
-- Inter se sirve localmente en dos pesos con su licencia en assets/Inter-LICENSE.txt.
+- Inter se sirve localmente en tres pesos con su licencia en assets/Inter-LICENSE.txt.
 
 ## Revisión local
 
@@ -24,3 +24,16 @@ Con Python 3 y Playwright instalado (`python3 -m pip install playwright` y
 `python3 -m playwright install chromium`), ejecuta `python3 _tools/test_site.py`.
 El script inicia su servidor local y simula Web3Forms. También admite la variable
 CHROMIUM_PATH con la ruta de un ejecutable Chromium existente.
+
+## Privacidad y cookies
+
+Las páginas /privacidad/ y /terminos/ comparten scripts/site.js con PPI y PDMS.
+El banner es independiente de la autorización de contacto. Sin elección no hay cookie.
+Aceptar guarda pa_cookie_v1=yes durante 180 días con Path=/, SameSite=Lax y Secure
+en HTTPS. Rechazar elimina la cookie y conserva solo una marca en sessionStorage.
+El pie permite revisar la decisión. No se cargan servicios de medición ni publicidad.
+
+Antes de publicar, validar el buzón de privacidad, los plazos de eliminación de correo
+y la configuración de Web3Forms, incluidos proveedores y transferencias. Revisar el
+artículo 14 ter de la Ley 19.628 reformada antes del 15 de octubre de 2027, incluida
+la identificación del representante legal y del encargado de prevención si corresponde.

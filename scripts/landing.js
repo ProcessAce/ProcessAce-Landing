@@ -1,22 +1,8 @@
-const menu = document.querySelector('#menu');
-const toggle = document.querySelector('.toggle');
 const form = document.querySelector('form');
 const interest = form.elements.interes;
 const submit = form.querySelector('button');
 const statusBox = form.querySelector('[role="status"]');
 const demoLabel = submit.textContent;
-
-toggle.hidden = false;
-toggle.addEventListener('click', () => {
-  toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
-});
-menu.addEventListener('click', () => toggle.setAttribute('aria-expanded', 'false'));
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.focus();
-  }
-});
 
 function updateLabel() {
   submit.textContent = interest.selectedIndex === 0 ? demoLabel :
@@ -32,14 +18,6 @@ document.querySelectorAll('a[href="#contacto"]').forEach(link => {
   });
 });
 
-const privacy = document.querySelector('#privacidad');
-function openPrivacy() {
-  if (location.hash === '#privacidad') privacy.open = true;
-}
-openPrivacy();
-window.addEventListener('hashchange', openPrivacy);
-form.querySelector('a').addEventListener('click', () => { privacy.open = true; });
-
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (submit.disabled) return;
@@ -52,6 +30,8 @@ form.addEventListener('submit', async event => {
   try {
     const response = await fetch(form.action, {
       method: 'POST',
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
       headers: { Accept: 'application/json' },
       body: data,
       signal: controller.signal

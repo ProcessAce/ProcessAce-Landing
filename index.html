@@ -13,6 +13,7 @@
   <link rel="icon" href="/assets/favicon.ico">
   <link rel="preload" as="font" type="font/woff" crossorigin href="/assets/inter-700.woff">
   <link rel="stylesheet" href="/styles/styles.css">
+  <script defer src="/scripts/site.js"></script>
   <script defer src="/scripts/landing.js"></script>
 </head>
 <body>
@@ -169,9 +170,13 @@
     <label>Empresa<input name="empresa" autocomplete="organization" required maxlength="160" placeholder="Nombre de tu empresa"></label>
     <label>Me interesa<select name="interes"><option>Demo de PPI</option><option>Starter</option><option>Plus</option><option>Pro</option></select></label>
     <label>¿Qué necesitas resolver?<textarea name="message" rows="3" maxlength="3000" required placeholder="Cuéntanos brevemente tu caso"></textarea></label>
+    <label class="consent">
+      <input type="checkbox" required name="consentimiento" value="Contacto v1.0 · 2026-12-30">
+      <span>Autorizo a ProcessAce Solutions SpA a tratar mis datos para responder a esta solicitud mediante Web3Forms, según la <a href="/privacidad/" target="_blank" rel="noopener">política de privacidad ↗</a>.</span>
+    </label>
     <button class="btn" type="submit">Solicitar demo de PPI →</button>
     <div role="status"></div>
-    <div class="note">Usaremos tus datos para responder a tu solicitud. <a href="#privacidad">Privacidad</a></div>
+    <div class="note">Evita incluir datos sensibles o información confidencial. Puedes retirar tu autorización en <a href="mailto:privacy@processace.com">privacy@processace.com</a>.</div>
   </form>
 </section>
 </main>
@@ -182,9 +187,12 @@
     <div><b>Explorar</b><a href="#como">Cómo funciona</a><a href="#casos">Casos de uso</a><a href="#planes">Planes</a></div>
     <div><b>Contacto</b><a href="#contacto">Solicitar demo</a></div>
   </div>
-  <div class="fine">© 2026 ProcessAce
-    <details id="privacidad"><summary>Privacidad</summary>Al enviar el formulario, compartes tu nombre, correo, empresa y consulta con ProcessAce a través de Web3Forms para que podamos responderte. Evita incluir datos sensibles o documentos de clientes. Puedes solicitar la actualización o eliminación de tus datos por este mismo canal.</details>
-    <details><summary>Términos de uso</summary>Los ejemplos y cifras son ilustrativos. La disponibilidad, los límites y las condiciones de cada plan se confirman en la propuesta comercial. Solicitar una demo no genera una contratación.</details>
+  <div class="fine">
+    <span>© 2026 ProcessAce Solutions</span>
+    <a href="/privacidad/">Privacidad</a>
+    <a href="/terminos/">Términos de uso</a>
+    <button type="button" class="preferences" hidden>Configurar cookies</button>
+    <noscript><a href="/privacidad/#cookies">Cookies</a></noscript>
   </div>
 </footer>
 </body>

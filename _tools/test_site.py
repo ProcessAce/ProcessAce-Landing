@@ -30,7 +30,7 @@ def check_page(page, path):
         assert page.url == origin + "/"
     canonical = "https://processace.com" + ("/pdms/" if pdms else "/")
     assert page.locator('link[rel=canonical]').get_attribute("href") == canonical
-    assert page.evaluate("Array.from(document.links).every(a => !a.hash || document.querySelector(a.hash))")
+    assert page.evaluate("Array.from(document.links).every(a => !a.hash || a.pathname !== location.pathname || document.querySelector(a.hash))")
     for width in [1440, 1024, 921, 850, 768, 390, 320]:
         page.set_viewport_size({"width": width, "height": 860})
         page.evaluate("document.fonts.ready")
@@ -48,13 +48,60 @@ def check_page(page, path):
     for key, value in [("name", "Example"), ("email", "test@example.com"),
                        ("empresa", "Example"), ("message", "Test")]:
         page.fill(f'[name="{key}"]', value)
+    page.click("form button")
+    assert page.locator("[name=consentimiento]").evaluate("e => e.validity.valueMissing")
+    page.check("[name=consentimiento]")
     for word in ["No pudimos", "Gracias"]:
         page.click("form button")
         page.get_by_text(word, exact=False).wait_for(timeout=3000)
         assert expected in calls[-1]
+        assert "Contacto v1.0" in calls[-1]
         assert ("PDMS" if pdms else "PPI") in calls[-1]
     assert page.input_value("textarea") == ""
     print(path, "OK")
+
+
+def check_preferences(page):
+    page.goto(origin + "/")
+    banner = page.locator(".cookies")
+    banner.wait_for()
+    assert not page.context.cookies()
+    assert page.locator("header .logo").evaluate("a => getComputedStyle(a).fontWeight") == "500"
+    for link in ["header .logo", "header nav a:first-child", ".callout", "footer .logo"]:
+        a = page.locator(link).first
+        a.hover()
+        assert a.evaluate("a => getComputedStyle(a).textDecorationLine") == "none"
+    page.click('[data-choice="no"]')
+    assert not page.context.cookies()
+    page.goto(origin + "/pdms/")
+    assert banner.is_hidden()
+    page.click("footer .preferences")
+    page.click('[data-choice="yes"]')
+    cookie, = page.context.cookies()
+    assert (cookie["name"], cookie["value"], cookie["path"]) == ("pa_cookie_v1", "yes", "/")
+    assert cookie["sameSite"] == "Lax"
+    page.reload()
+    assert banner.is_hidden()
+    page.click('footer a[href="/privacidad/"]')
+    assert banner.is_hidden()
+    page.click("main .preferences")
+    page.click('[data-choice="no"]')
+    assert not page.context.cookies()
+    page.reload()
+    assert banner.is_hidden()
+    for slug in ["privacidad", "terminos"]:
+        page.click(f'footer a[href="/{slug}/"]')
+        assert page.url == origin + "/" + slug + "/"
+        if slug == "privacidad":
+            assert page.locator("#cookies").count() == 1
+        assert "© 2026 ProcessAce Solutions" in page.locator(".fine").inner_text()
+        page.click("footer .preferences")
+        for width in [1440, 1024, 768, 390, 320]:
+            page.set_viewport_size({"width": width, "height": 820})
+            assert page.evaluate("document.documentElement.scrollWidth") <= width
+            assert banner.evaluate("e => e.scrollWidth <= e.clientWidth")
+        page.click('[data-choice="no"]')
+    print("Preferences and legal pages OK")
 
 
 with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:
@@ -65,6 +112,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright()
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.route("**/*", intercept)
+    check_preferences(page)
     for path in ["/", "/ppi/", "/pdms/", "/es/"]:
         check_page(page, path)
     assert not errors, errors
