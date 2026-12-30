@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestión documental (PDMS) | ProcessAce</title>
+  <meta name="description" content="Compara los datos extraídos con el documento original y corrige diferencias antes de aprobar cada registro.">
+  <link rel="canonical" href="https://processace.com/pdms/">
+  <meta property="og:title" content="ProcessAce Document Management System">
+  <meta property="og:description" content="Compara los datos extraídos con el documento original y corrige diferencias antes de aprobar cada registro.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://processace.com/pdms/">
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="/assets/inter-700.woff">
+  <link rel="stylesheet" href="/styles/styles.css">
+  <script defer src="/scripts/landing.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header>
+  <a class="logo" href="/"><img src="/assets/processace-logo-white.png" width="42" height="42" alt="">ProcessAce</a>
+  <nav aria-label="Productos"><a href="/ppi/">PPI</a><a href="/pdms/" aria-current="page">PDMS</a></nav>
+  <button class="toggle" type="button" hidden aria-expanded="false" aria-controls="menu" aria-label="Menú">☰</button>
+  <nav id="menu" aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#casos">Casos de uso</a><a href="#planes">Cotización</a><a class="btn" href="#contacto">Solicitar demo ↗</a></nav>
+</header>
+<main id="contenido">
+<section class="hero">
+  <div>
+    <strong class="name">ProcessAce Document Management System</strong>
+    <h1>Revisa tus documentos <em>con contexto.</em></h1>
+    <p>Compara los datos extraídos con el documento original y corrige diferencias antes de aprobar cada registro.</p>
+    <div class="actions"><a class="btn" href="#contacto">Solicitar demo ↗</a><a href="#ejemplo">Ver ejemplo ↓</a></div>
+  </div>
+  <div class="illustration"><div class="demo shipment">
+<div class="top">Revisión de embarque <span class="warn">En revisión</span></div>
+<div class="docs"><div class="paper">
+<strong>PACKING LIST</strong><div class="barcode"></div>
+<b>PL-2048</b><br>Puerto de Veracruz
+<table><thead><tr><th>Descripción</th><th>Bultos</th></tr></thead>
+<tbody><tr><td>Válvulas</td><td>24</td></tr><tr><td>Conexiones</td><td>12</td></tr><tr><td>Accesorios</td><td>12</td></tr></tbody>
+<tfoot><tr><th>Total</th><th>48</th></tr></tfoot></table></div>
+<div class="fields"><strong>Datos extraídos</strong><div>Documento <b>PL-2048</b></div><div>Puerto <b>Veracruz</b></div><div>Bultos <b>48</b></div></div></div>
+<a href="#ejemplo" class="callout"><span class="warn">!</span><div><b>Diferencia en bultos</b>48 en la lista · 46 en el embarque</div><span>→</span></a></div></div>
+</section>
+<section class="stages" id="como"><h2>Del archivo al registro validado</h2>
+<div class="cols">
+<article><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5l2 2h11v10H3z M6 5h7l2 2h4"></path></svg></div>
+<h3>Clasifica documentos</h3>
+<p>Reúne los archivos de cada operación y distingue facturas, listas de empaque y documentos de transporte.</p></article><article><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v5H9z M2 16h7v5H2z M15 16h7v5h-7z M12 8v4H5v4 M12 12h7v4"></path></svg></div>
+<h3>Verifica los datos</h3>
+<p>Revisa los campos extraídos junto al original. Identifica las diferencias que requieren una decisión.</p></article><article><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V4 M3 21h18 M7 16l5-6 3 3 6-9 M16 4h5v5"></path></svg></div>
+<h3>Consulta el historial</h3>
+<p>Localiza el registro en la biblioteca y revisa los cambios realizados por el equipo.</p></article>
+</div></section>
+
+<section class="pair mist" id="extraccion"><div>
+<small>Recepción y extracción</small><h2>Cada documento tiene sus propios datos</h2>
+<p>Una factura indica importes. Una lista de empaque detalla cantidades. Define qué campos necesitas extraer de cada tipo de archivo.</p>
+<ul>
+<li>Agrupa los documentos por operación.</li>
+<li>Revisa los campos según el tipo documental.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Embarque 2048 · Documentos</h3>
+<div class="row">Factura comercial<span class="tag">Importe y moneda</span>
+</div>
+<div class="row">Lista de empaque<span class="tag">Peso y bultos</span>
+</div>
+<div class="row">Conocimiento de embarque<span class="tag">Puerto y destino</span>
+</div>
+<div class="hint">Lista de empaque PL-2048 · 48 bultos · 840 kg</div>
+</div></section>
+
+<section class="pair night flip" id="ejemplo"><div>
+<small>Validación y revisión humana</small><h2>Dos documentos, dos cantidades. ¿Cuál es la correcta?</h2>
+<p>La lista de empaque indica 48 bultos y el documento de transporte registra 46. El equipo puede revisar ambos originales antes de aprobar la operación.</p>
+<ul>
+<li>Ubica el dato en el archivo de origen.</li>
+<li>Solicita una corrección si la diferencia persiste.</li>
+</ul>
+</div>
+<div class="panel">
+<small>Ejemplo · Embarque 2048</small><h3>Validación de cantidades</h3>
+<div class="row">Lista de empaque<b>48 bultos</b>
+</div>
+<div class="row">Conocimiento de embarque<b>46 bultos</b>
+</div>
+<div class="hint" style="color:#864500;background:#fff3d6">
+<b>2 bultos de diferencia</b><br>Pendiente de revisión</div>
+<a class="btn" href="#extraccion">Ver documentos ↑</a>
+</div></section>
+
+<section class="pair mist" id="generacion"><div>
+<small>Generación documental</small><h2>Prepara el siguiente documento sin volver a digitar</h2>
+<p>Una vez resuelta la diferencia, reutiliza los campos validados para preparar una lista de empaque consolidada.</p>
+<ul>
+<li>Comprueba que estén todos los datos requeridos.</li>
+<li>Revisa el borrador antes de compartirlo.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Lista de empaque consolidada</h3>
+<div class="row">Embarque<span class="tag">2048</span>
+</div>
+<div class="row">Válvulas industriales<span class="tag">24 bultos</span>
+</div>
+<div class="row">Conexiones de acero<span class="tag">12 bultos</span>
+</div>
+<div class="row">Accesorios<span class="tag">12 bultos</span>
+</div>
+<div class="row">Total validado<span class="tag">48 bultos</span>
+</div>
+<div class="hint">Ejemplo posterior a la corrección · Borrador listo para revisión</div>
+</div></section>
+
+<section class="pair flip" id="biblioteca"><div>
+<small>Biblioteca y trazabilidad</small><h2>Encuentra el archivo y reconstruye su historia</h2>
+<p>Busca por número de documento o por los campos de tu operación. Consulta qué cambió desde que recibiste el archivo.</p>
+<ul>
+<li>Organiza los documentos por cliente u organización.</li>
+<li>Define permisos de acceso y plazos de conservación.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Historial · Embarque 2048</h3>
+<div class="row">Lista de empaque recibida<span class="tag">09:10</span>
+</div>
+<div class="row">Diferencia detectada<span class="tag">09:12</span>
+</div>
+<div class="row">Documento corregido recibido<span class="tag">10:36</span>
+</div>
+<div class="row">Cantidad verificada por el equipo<span class="tag">10:45</span>
+</div>
+<div class="hint">Registro ilustrativo · 4 eventos</div>
+</div></section>
+
+<section class="stages" id="casos"><h2>Casos de uso por industria</h2>
+<div class="cols">
+<article><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18 M5 20V9h14v11 M3 9l9-6 9 6 M9 13v4 M15 13v4"></path></svg></div>
+<h3>Servicios financieros</h3>
+<p>Ordena los antecedentes de cada expediente y verifica si falta documentación.</p></article><article><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h13v12H2z M15 10h4l3 4v4h-7 M5 18v2h3v-2 M17 18v2h3v-2"></path></svg></div>
+<h3>Comercio exterior</h3>
+<p>Cruza bultos y pesos entre documentos de transporte y listas de empaque.</p></article><article><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h5"></path></svg></div>
+<h3>Manufactura</h3>
+<p>Contrasta las cantidades de las facturas con las órdenes de compra y los registros de recepción.</p></article>
+</div></section>
+
+<section class="blue" id="planes"><small>Plan personalizado</small><h2>Una cotización según tu operación</h2>
+<p>Cuéntanos cuántas páginas procesas al mes, qué documentos recibes y qué validaciones necesita tu equipo.</p>
+<a class="btn" href="#contacto" data-interest="Cotización" aria-label="Solicitar cotización">Solicitar cotización →</a></section>
+
+<section id="contacto" class="pair mist">
+  <div><small>Solicitar demo · PDMS</small><h2>¿Qué documentos revisa tu equipo?</h2><p>Cuéntanos qué datos verificas y dónde aparecen diferencias. Prepararemos una demostración para tu caso.</p></div>
+  <form class="panel" action="https://api.web3forms.com/submit" method="post">
+    <input type="hidden" name="access_key" value="5882df8d-d77c-4841-8582-515fc7459911">
+    <input type="hidden" name="subject" value="Contacto comercial · ProcessAce PDMS">
+    <input type="hidden" name="producto" value="PDMS">
+    <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+    <label>Nombre y apellido<input name="name" autocomplete="name" required maxlength="120" placeholder="Tu nombre"></label>
+    <label>Correo corporativo<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="nombre@empresa.com"></label>
+    <label>Empresa<input name="empresa" autocomplete="organization" required maxlength="160" placeholder="Nombre de tu empresa"></label>
+    <label>Me interesa<select name="interes"><option>Demo de PDMS</option><option>Cotización</option></select></label>
+    <label>¿Qué necesitas resolver?<textarea name="message" rows="3" maxlength="3000" required placeholder="Cuéntanos brevemente tu caso"></textarea></label>
+    <button class="btn" type="submit">Solicitar demo de PDMS →</button>
+    <div role="status"></div>
+    <div class="note">Usaremos tus datos para responder a tu solicitud. <a href="#privacidad">Privacidad</a></div>
+  </form>
+</section>
+</main>
+<footer>
+  <div class="foot">
+    <div><a class="logo" href="/"><img src="/assets/processace-logo-white.png" width="42" height="42" alt="">ProcessAce</a><p>Procesos y documentos</p></div>
+    <div><b>Productos</b><a href="/ppi/">PPI</a><a href="/pdms/" aria-current="page">PDMS</a></div>
+    <div><b>Explorar</b><a href="#como">Cómo funciona</a><a href="#casos">Casos de uso</a><a href="#planes">Cotización</a></div>
+    <div><b>Contacto</b><a href="#contacto">Solicitar demo</a></div>
+  </div>
+  <div class="fine">© 2026 ProcessAce
+    <details id="privacidad"><summary>Privacidad</summary>Al enviar el formulario, compartes tu nombre, correo, empresa y consulta con ProcessAce a través de Web3Forms para que podamos responderte. Evita incluir datos sensibles o documentos de clientes. Puedes solicitar la actualización o eliminación de tus datos por este mismo canal.</details>
+    <details><summary>Términos de uso</summary>Los ejemplos y cifras son ilustrativos. La disponibilidad, los límites y las condiciones de cada plan se confirman en la propuesta comercial. Solicitar una demo no genera una contratación.</details>
+  </div>
+</footer>
+</body>
+</html>

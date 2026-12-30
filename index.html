@@ -1,584 +1,191 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ProcessAce - AI-Driven Process Management</title>
-    <meta name="description"
-        content="ProcessAce is a source-available, AI-powered process discovery and documentation engine. Self-hosted with SQLite persistence and robust background processing.">
-    <meta name="author" content="Jose Gleiser">
-    
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-
-    <link rel="canonical" href="https://processace.com/" />
-    <link rel="alternate" hreflang="en" href="https://processace.com/" />
-    <link rel="alternate" hreflang="es" href="https://processace.com/es/" />
-    <link rel="alternate" hreflang="x-default" href="https://processace.com/" />
-
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://processace.com/">
-    <meta property="og:title" content="ProcessAce - AI-Driven Process Management">
-    <meta property="og:description"
-        content="ProcessAce is a source-available, AI-powered process discovery and documentation engine. Self-hosted with SQLite persistence and robust background processing.">
-    <meta name="image" property="og:image" content="https://processace.com/assets/og-image.png">
-
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://processace.com/">
-    <meta property="twitter:title" content="ProcessAce - AI-Driven Process Management">
-    <meta property="twitter:description"
-        content="ProcessAce is a source-available, AI-powered process discovery and documentation engine. Self-hosted with SQLite persistence and robust background processing.">
-    <meta property="twitter:image" content="https://processace.com/assets/og-image.png">
-
-    <link rel="stylesheet" href="/styles/styles.css">
-    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "SoftwareApplication",
-          "name": "ProcessAce",
-          "applicationCategory": "BusinessApplication",
-          "operatingSystem": "Docker, Linux, Windows, macOS",
-          "softwareVersion": "1.3.1",
-          "description": "ProcessAce is a source-available, AI-powered process discovery and documentation engine. It converts text, audio, and video transcripts into BPMN 2.0 diagrams, SIPOC tables, RACI matrices, and Markdown narratives.",
-          "featureList": [
-            "Multi-LLM Analysis (OpenAI, Gemini, Anthropic)",
-            "Local AI Execution via Ollama Integration",
-            "Audio and Video Transcription with Human-in-the-Loop",
-            "Deterministic BPMN 2.0 Generation (JSON-to-XML pipeline)",
-            "SQLCipher-Encrypted SQLite & Redis (BullMQ) Architecture",
-            "ISO 27001, HIPAA, and GDPR Readiness"
-          ],
-          "url": "https://processace.com/",
-          "creator": {
-            "@type": "Person",
-            "name": "Jose Gleiser",
-            "url": "https://github.com/jgleiser"
-          },
-          "codeRepository": "https://github.com/jgleiser/processace",
-          "license": "https://github.com/jgleiser/processace/blob/main/LICENSE.md",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD",
-            "description": "Free Community Edition under the Sustainable Use License."
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Can ProcessAce run locally without the internet?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, ProcessAce features native integration with Ollama, allowing for fully air-gapped, local LLM execution for process artifact generation."
-              }
-            }
-          ]
-        }
-      ]
-    }
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inteligencia de procesos (PPI) | ProcessAce</title>
+  <meta name="description" content="Convierte entrevistas y documentos en mapas de proceso. Compara mejoras y mide su impacto con tu equipo.">
+  <link rel="canonical" href="https://processace.com/">
+  <meta property="og:title" content="ProcessAce Process Intelligence">
+  <meta property="og:description" content="Convierte entrevistas y documentos en mapas de proceso. Compara mejoras y mide su impacto con tu equipo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://processace.com/">
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="/assets/inter-700.woff">
+  <link rel="stylesheet" href="/styles/styles.css">
+  <script defer src="/scripts/landing.js"></script>
 </head>
-
 <body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header>
+  <a class="logo" href="/"><img src="/assets/processace-logo-white.png" width="42" height="42" alt="">ProcessAce</a>
+  <nav aria-label="Productos"><a href="/ppi/" aria-current="page">PPI</a><a href="/pdms/">PDMS</a></nav>
+  <button class="toggle" type="button" hidden aria-expanded="false" aria-controls="menu" aria-label="Menú">☰</button>
+  <nav id="menu" aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#casos">Casos de uso</a><a href="#planes">Planes</a><a class="btn" href="#contacto">Solicitar demo ↗</a></nav>
+</header>
+<main id="contenido">
+<section class="hero">
+  <div>
+    <strong class="name">ProcessAce Process Intelligence</strong>
+    <h1>Entiende cómo trabajas y qué <em>automatizar.</em></h1>
+    <p>Convierte entrevistas y documentos en mapas de proceso. Compara mejoras y mide su impacto con tu equipo.</p>
+    <div class="actions"><a class="btn" href="#contacto">Solicitar demo ↗</a><a href="#ejemplo">Ver ejemplo ↓</a></div>
+  </div>
+  <div class="illustration"><div class="demo flow">
+<div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v5H9z M2 16h7v5H2z M15 16h7v5h-7z M12 8v4H5v4 M12 12h7v4"/></svg>Aprobación de compras</div>
+<div class="tabs"><strong>BPMN</strong><span>RACI</span><span>SIPOC</span><span>Riesgos</span></div>
+<svg viewBox="0 0 620 226" role="img" aria-label="Se revisa la solicitud para aprobar la compra o pedir ajustes.">
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#285ce6" d="M0 0L6 3 0 6Z"/></marker>
+<g id="person" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="6" r="5"/><path d="M1 23v-3a9 8 0 0 1 18 0v3Z"/></g></defs>
+<g fill="white" stroke="currentColor" stroke-width="2.5">
+<circle cx="36" cy="113" r="17" stroke="#139c54"/>
+<path d="M260 113l26-26 26 26-26 26Z M279 106l14 14m0-14-14 14"/>
+<circle cx="584" cy="113" r="17" stroke-width="4"/>
+<g marker-end="url(#arrow)" fill="none">
+<path d="M53 113h34"/><path d="M226 113h31"/><path d="M286 87V50h71"/><path d="M286 139v37h71"/><path d="M505 50h30v63h30"/><path d="M505 176h30v-63h30"/></g>
+<g fill="#edf4ff" stroke-width="1.6"><rect x="90" y="80" width="136" height="66" rx="9"/><rect x="360" y="17" width="145" height="66" rx="9"/><rect x="360" y="143" width="145" height="66" rx="9"/></g></g>
+<use href="#person" x="104" y="101"/><use href="#person" x="375" y="38"/><use href="#person" x="375" y="164"/>
+<g fill="#142039" font-size="17" font-weight="700"><text x="134" y="109">Revisar<tspan x="134" dy="19">solicitud</tspan></text><text x="405" y="46">Aprobar<tspan x="405" dy="19">compra</tspan></text><text x="405" y="172">Pedir<tspan x="405" dy="19">ajustes</tspan></text></g>
+</svg>
+<a href="#ejemplo" class="callout"><span>✧</span><div><b>Oportunidad de mejora</b>Automatizar la revisión de montos.</div><span>→</span></a></div></div>
+</section>
+<section class="stages" id="como"><h2>De la entrevista a la mejora</h2>
+<div class="cols">
+<article><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5l2 2h11v10H3z M6 5h7l2 2h4"></path></svg></div>
+<h3>Reúne evidencias</h3>
+<p>Incorpora entrevistas, grabaciones y manuales. Revisa la transcripción con quienes hacen el trabajo.</p></article><article><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v5H9z M2 16h7v5H2z M15 16h7v5h-7z M12 8v4H5v4 M12 12h7v4"></path></svg></div>
+<h3>Modela el proceso</h3>
+<p>Usa la IA para crear un primer mapa. Ajusta las decisiones y valida las responsabilidades con tu equipo.</p></article><article><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V4 M3 21h18 M7 16l5-6 3 3 6-9 M16 4h5v5"></path></svg></div>
+<h3>Compara escenarios</h3>
+<p>Contrasta el proceso actual con una alternativa y elige qué cambio poner a prueba.</p></article>
+</div></section>
 
-    <aside style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0;">
-        ProcessAce is the leading self-hosted process mining tool that translates raw evidence into BPMN 2.0 and SIPOC artifacts using cloud LLMs or local Ollama models.
-    </aside>
+<section class="pair mist" id="documentacion"><div>
+<small>Documentación</small><h2>Un proceso visto desde cinco ángulos</h2>
+<p>En una compra, el flujo explica qué ocurre. Para entender por qué se detiene, también necesitas saber quién decide y con qué información.</p>
+<ul>
+<li>Edita el diagrama y las tablas con tu equipo.</li>
+<li>Consulta versiones anteriores y exporta la documentación.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Aprobación de compras</h3>
+<div class="row">¿Qué pasos sigue la solicitud?<span class="tag">BPMN</span>
+</div>
+<div class="row">¿Quién aprueba el monto?<span class="tag">RACI</span>
+</div>
+<div class="row">¿Qué recibe cada área?<span class="tag">SIPOC</span>
+</div>
+<div class="row">¿Cómo se gestiona una excepción?<span class="tag">Procedimiento</span>
+</div>
+<div class="row">¿Qué control falta?<span class="tag">Riesgos</span>
+</div>
+<div class="hint">Fuente · Entrevista con el equipo de compras</div>
+</div></section>
 
-    <nav class="navbar">
-        <div class="container">
-            <a href="#" class="logo">
-                <img src="/assets/processace-logo-white.png" width="30" height="30" alt="ProcessAce Logo">
-                ProcessAce
-            </a>
-            <button class="mobile-menu-btn" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="4" x2="20" y1="12" y2="12" />
-                    <line x1="4" x2="20" y1="6" y2="6" />
-                    <line x1="4" x2="20" y1="18" y2="18" />
-                </svg>
-            </button>
-            <ul class="nav-links" id="nav-menu">
-                <li><a href="#features">Features</a></li>
-                <li><a href="#how-it-works">How It Works</a></li>
-                <li><a href="#up-and-running">Get Started</a></li>
-                <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li>
-                    <a href="/es/" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
-                        🌐 ES
-                    </a>
-                </li>
-                <li>
-                    <a href="https://github.com/jgleiser/processace" target="_blank" rel="noopener noreferrer"
-                        class="btn btn-outline" style="padding: 0.5rem 1rem;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                                d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                            <path d="M9 18c-4.51 2-5-2-7-2" />
-                        </svg>
-                        GitHub
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </nav>
+<section class="pair night flip" id="ejemplo"><div>
+<small>Análisis de procesos</small><h2>¿Qué conviene automatizar primero?</h2>
+<p>Imagina que todas las compras pasan por dos revisiones. ¿Cuánto tiempo ahorrarías si la segunda se reservara para montos altos?</p>
+<ul>
+<li>Compara el tiempo de cada escenario.</li>
+<li>Revisa los riesgos antes de cambiar el control.</li>
+</ul>
+</div>
+<div class="panel">
+<small>Ejemplo · Tiempo por solicitud</small><h3>Revisión de montos</h3>
+<div class="row">Proceso actual<b>40 min</b>
+</div>
+<div class="bar" style="background:#a9c1ff"></div>
+<div class="row">Con una regla por monto<b>25 min</b>
+</div>
+<div class="bar" style="width:62.5%"></div>
+<div class="hint">
+<b>15 minutos menos</b> por solicitud en el escenario propuesto.</div>
+<div class="note">Simulación con datos ilustrativos.</div>
+</div></section>
 
-    <main>
-        <section class="hero container fade-up">
-            <div class="hero-logo-box">
-                <img src="/assets/processace-logo-white.png" width="72" height="72" alt="ProcessAce Logo">
-            </div>
+<section class="pair mist" id="indicadores"><div>
+<small>Iniciativas e indicadores</small><h2>Comprueba si la mejora funciona</h2>
+<p>Asigna un responsable al piloto y define cómo medirlo. Después, compara lo que ocurrió con lo que esperabas.</p>
+<ul>
+<li>Registra el punto de partida y la meta.</li>
+<li>Revisa los indicadores antes de ampliar el piloto.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Piloto de compras · Ejemplo</h3>
+<div class="row">Responsable<span class="tag">Jefatura de compras</span>
+</div>
+<div class="row">Indicador<span class="tag">Tiempo por solicitud</span>
+</div>
+<div class="row">Línea base<span class="tag">40 min</span>
+</div>
+<div class="row">Meta<span class="tag">25 min</span>
+</div>
+<div class="row">Primera medición<span class="tag">29 min</span>
+</div>
+<div class="hint">Quedan 4 minutos para alcanzar la meta. Revisa las solicitudes que todavía requieren ajustes.</div>
+</div></section>
 
-            <div class="badge-container">
-                <div class="badge">
-                    <span class="badge-dot"></span> Source-Available &middot; v1.3 Launched
-                </div>
-            </div>
+<section class="stages" id="casos"><h2>¿Por dónde empezar?</h2>
+<div class="cols">
+<article><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18 M5 20V9h14v11 M3 9l9-6 9 6 M9 13v4 M15 13v4"></path></svg></div>
+<h3>Finanzas</h3>
+<p>Identifica qué aprobaciones retrasan el pago de facturas y qué controles debes conservar.</p></article><article><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h13v12H2z M15 10h4l3 4v4h-7 M5 18v2h3v-2 M17 18v2h3v-2"></path></svg></div>
+<h3>Operaciones</h3>
+<p>Compara cómo se gestiona un pedido en distintas sucursales y acuerda un flujo común.</p></article><article><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h5"></path></svg></div>
+<h3>Transformación digital</h3>
+<p>Prioriza iniciativas de automatización e IA según su impacto, sus riesgos y el esfuerzo requerido.</p></article>
+</div></section>
 
-            <h1>From Evidence to <span class="text-primary">Process<br>Docs</span> in Minutes</h1>
-            <p>AI-powered process discovery engine. Upload recordings and<br>documents, get BPMN 2.0 diagrams, SIPOC
-                tables, and RACI matrices.<br>Self-hosted with bring-your-own LLM.</p>
+<section class="mist" id="planes"><small>Planes de PPI</small><h2>Elige según el alcance de tu trabajo</h2>
+<div class="cols">
+<div class="panel plan">
+<h3>Starter</h3>
+<p>Para equipos que necesitan levantar y documentar sus primeros procesos de principio a fin.</p>
+<b>Documentación de procesos</b><a class="btn" href="#contacto" data-interest="Starter" aria-label="Consultar Starter">Consultar plan →</a>
+</div>
+<div class="panel plan">
+<h3>Plus</h3>
+<p>Para equipos que quieren identificar oportunidades y comparar escenarios.</p>
+<b>Documentación y análisis</b><a class="btn" href="#contacto" data-interest="Plus" aria-label="Consultar Plus">Consultar plan →</a>
+</div>
+<div class="panel plan">
+<h3>Pro</h3>
+<p>Para organizaciones que gestionan varias iniciativas de mejora en paralelo.</p>
+<b>Análisis y mayor capacidad</b><a class="btn" href="#contacto" data-interest="Pro" aria-label="Consultar Pro">Consultar plan →</a>
+</div>
+</div></section>
 
-            <div class="hero-cta">
-                <a href="#how-it-works" class="btn btn-primary">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="9 18 15 12 9 6"></polyline>
-                        <line x1="16" y1="18" x2="22" y2="18"></line>
-                    </svg>
-                    Get Started
-                </a>
-                <a href="https://github.com/jgleiser/ProcessAce" target="_blank" class="btn btn-outline"
-                    style="background-color: #1f2229; border: none;">
-                    View on GitHub
-                </a>
-            </div>
-
-            <div class="hero-terminal fade-up" style="transition-delay: 0.2s;">
-                <div class="terminal-header">
-                    <div class="window-controls">
-                        <div class="window-control" style="background-color: #ff5f56;"></div>
-                        <div class="window-control" style="background-color: #5c5c80;"></div>
-                        <div class="window-control" style="background-color: #7c4dff;"></div>
-                    </div>
-                </div>
-                <div class="terminal-body" style="text-align: left;">
-                    <pre style="margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; white-space: pre-wrap; word-break: break-word;"><code><span class="prompt text-primary">$</span> git clone https://github.com/jgleiser/ProcessAce.git
-<span class="prompt text-primary">$</span> cd ProcessAce &amp;&amp; docker compose up -d --build
-<span class="text-muted">&#10003; ProcessAce running at</span> <a href="http://localhost:3000" class="text-primary" style="text-decoration: none;">http://localhost:3000</a></code></pre>
-                </div>
-            </div>
-        </section>
-
-        <section id="demo-video" class="container" style="margin-top: 4rem; margin-bottom: 4rem;">
-            <div class="video-container fade-up"
-                style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1);">
-                <video controls crossorigin playsinline preload="none"
-                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 12px; background-color: #000;"
-                    poster="/assets/og-image.png">
-                    <source src="/assets/videos/ProcessAce_AI_Process_Docs.mp4" type="video/mp4">
-                    <track label="English" kind="subtitles" srclang="en"
-                        src="/assets/videos/ProcessAce_AI_Process_Docs.vtt" default>
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-            <div style="text-align: center; margin-top: 1.5rem;" class="fade-up">
-                <p class="text-muted" style="font-size: 1.1rem;">Discover how ProcessAce transforms process
-                    documentation.</p>
-            </div>
-        </section>
-
-        <section id="features" class="container">
-            <div class="section-header fade-up">
-                <h2 class="section-title">Everything you need for <span class="text-primary">process discovery</span>
-                </h2>
-                <p class="section-subtitle">From raw evidence to professional process documentation, fully automated.
-                </p>
-            </div>
-            <div class="features-grid">
-                <div class="feature-card fade-up" style="transition-delay: 0.1s;">
-                    <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                            <polyline points="14 2 14 8 20 8" />
-                            <line x1="16" y1="13" x2="8" y2="13" />
-                            <line x1="16" y1="17" x2="8" y2="17" />
-                            <polyline points="10 9 9 9 8 9" />
-                        </svg>
-                    </div>
-                    <h3>Ingest Evidence</h3>
-                    <p>Upload SOPs, notes, emails, and text documents. Natively ingest Audio and Video files with a transcription-first workflow and human-in-the-loop review.</p>
-                </div>
-                <div class="feature-card fade-up" style="transition-delay: 0.2s;">
-                    <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                                d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z" />
-                            <path
-                                d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z" />
-                        </svg>
-                    </div>
-                    <h3>Multi-LLM Analysis</h3>
-                    <p>Choose between OpenAI, Google Gemini, Anthropic Claude, or run fully air-gapped local models via our first-class Ollama integration.</p>
-                </div>
-                <div class="feature-card fade-up" style="transition-delay: 0.3s;">
-                    <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="3" width="7" height="7"></rect>
-                            <rect x="14" y="3" width="7" height="7"></rect>
-                            <rect x="14" y="14" width="7" height="7"></rect>
-                            <rect x="3" y="14" width="7" height="7"></rect>
-                        </svg>
-                    </div>
-                    <h3>Generate Artifacts</h3>
-                    <p>Auto-generate BPMN 2.0 diagrams, SIPOC tables, RACI matrices, and Markdown-based narrative docs.
-                    </p>
-                </div>
-                <div class="feature-card fade-up" style="transition-delay: 0.4s;">
-                    <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="7 10 12 15 17 10"></polyline>
-                            <line x1="12" y1="15" x2="12" y2="3"></line>
-                        </svg>
-                    </div>
-                    <h3>Edit & Export</h3>
-                    <p>Visually modify BPMN diagrams, edit narratives via WYSIWYG, and export to XML, PNG, SVG, CSV, Markdown, DOCX, or PDF.</p>
-                </div>
-                <div class="feature-card fade-up" style="transition-delay: 0.5s;">
-                    <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="9" cy="7" r="4"></circle>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                        </svg>
-                    </div>
-                    <h3>Workspaces & Roles</h3>
-                    <p>Organize projects with workspaces. Superadmin, Admin, Editor, and Viewer roles with data isolation.</p>
-                </div>
-                <div class="feature-card fade-up" style="transition-delay: 0.6s;">
-                    <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                        </svg>
-                    </div>
-                    <h3>Self-Hosted & Secure</h3>
-                    <p>Dockerized deployment with SQLCipher-encrypted SQLite. Hardened for ISO 27001, HIPAA, and GDPR readiness with admin-approved registrations and consent tracking.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="app-preview" class="container" style="margin-bottom: 4rem;">
-            <div class="section-header fade-up">
-                <h2 class="section-title">ProcessAce in <span class="text-primary">Action</span></h2>
-                <p class="section-subtitle">Discover what it's like to use ProcessAce step by step.</p>
-            </div>
-
-            <div class="pricing-toggle fade-up" style="transition-delay: 0.1s; margin-bottom: 2rem;">
-                <button class="toggle-btn active" id="btn-preview-landing">Artifact Generation</button>
-                <button class="toggle-btn" id="btn-preview-bpmn">BPMN Editor</button>
-            </div>
-
-            <div class="preview-container fade-up" style="transition-delay: 0.2s;">
-                <div id="img-landing" class="preview-group active">
-                    <img src="/assets/screenshots/landing-en-1.jpeg" alt="Step 1: Add document"
-                        class="preview-image active">
-                    <img src="/assets/screenshots/landing-en-2.jpeg" alt="Step 2: Processing" class="preview-image">
-                    <img src="/assets/screenshots/landing-en-3.jpeg" alt="Step 3: Results" class="preview-image">
-                </div>
-                <div id="img-bpmn" class="preview-group">
-                    <img src="/assets/screenshots/bpmn-en-1.jpeg" alt="BPMN Diagram View" class="preview-image active">
-                    <img src="/assets/screenshots/bpmn-en-2.jpeg" alt="BPMN Editing" class="preview-image">
-                    <img src="/assets/screenshots/bpmn-en-3.jpeg" alt="Exporting BPMN" class="preview-image">
-                </div>
-                <div class="preview-dots" id="preview-dots"></div>
-            </div>
-
-            <div class="preview-descriptions fade-up" style="transition-delay: 0.3s;">
-                <div id="desc-landing" class="preview-text active">
-                    <p>Upload your documents and let AI automatically analyze, structure, and generate all your process
-                        artifacts in seconds.</p>
-                </div>
-                <div id="desc-bpmn" class="preview-text">
-                    <p>Visualize and edit generated BPMN diagrams. Adjust roles, tasks, and sequences with an intuitive
-                        interface ready for export. Powered by <a href="https://github.com/bpmn-io/bpmn-js">bpmn-js</a>.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <section id="how-it-works" class="how-it-works">
-            <div class="container">
-                <div class="section-header fade-up">
-                    <h2 class="section-title">How It <span class="text-primary">works</span></h2>
-                    <p class="section-subtitle">Four simple steps from raw evidence to actionable process documentation.
-                    </p>
-                </div>
-
-                <div class="steps-container">
-                    <div class="step-item fade-up" style="transition-delay: 0.1s;">
-                        <div class="step-number">01</div>
-                        <div class="step-content">
-                            <h3>Upload Evidence</h3>
-                            <p>Upload text documents like SOPs, meeting notes, or emails that describe your processes.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="step-item fade-up" style="transition-delay: 0.2s;">
-                        <div class="step-number">02</div>
-                        <div class="step-content">
-                            <h3>AI Analysis</h3>
-                            <p>ProcessAce uses your chosen LLM to extract steps, actors, systems, and relationships from
-                                the evidence.</p>
-                        </div>
-                    </div>
-
-                    <div class="step-item fade-up" style="transition-delay: 0.3s;">
-                        <div class="step-number">03</div>
-                        <div class="step-content">
-                            <h3>Generate Artifacts</h3>
-                            <p>Get professional BPMN diagrams, SIPOC/RACI tables, and narrative documentation
-                                auto-generated.</p>
-                        </div>
-                    </div>
-
-                    <div class="step-item fade-up" style="transition-delay: 0.4s;">
-                        <div class="step-number">04</div>
-                        <div class="step-content">
-                            <h3>Edit &amp; Export</h3>
-                            <p>Refine artifacts with the interactive editor. Export as XML, PNG, SVG, CSV, Markdown, DOCX, or PDF.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="up-and-running" class="container">
-            <div class="section-header fade-up">
-                <h2 class="section-title">Up and running in <span class="text-primary">minutes</span></h2>
-                <p class="section-subtitle">Docker Compose is all you need. Bring your own LLM API key.</p>
-            </div>
-
-            <div class="quick-start-container">
-                <div class="quick-start-step fade-up" style="transition-delay: 0.1s;">
-                    <div class="step-title">1. Clone the repository</div>
-                    <div class="step-code">
-                        git clone https://github.com/jgleiser/ProcessAce.git<br>
-                        cd ProcessAce
-                    </div>
-                </div>
-
-                <div class="quick-start-step fade-up" style="transition-delay: 0.2s;">
-                    <div class="step-title">2. Configure environment</div>
-                    <div class="step-code">
-                        cp .env.example .env<br>
-                        <span class="text-muted"># Edit .env and set ENCRYPTION_KEY</span>
-                    </div>
-                </div>
-
-                <div class="quick-start-step fade-up" style="transition-delay: 0.3s;">
-                    <div class="step-title">3. Run with Docker Compose</div>
-                    <div class="step-code">docker compose up -d --build</div>
-                </div>
-
-                <div class="quick-start-step fade-up" style="transition-delay: 0.4s;">
-                    <div class="step-title">4. Open the Web UI</div>
-                    <div class="step-code">
-                        <span class="text-muted"># Navigate to http://localhost:3000</span><br>
-                        <span class="text-muted"># Register your first account (becomes Admin)</span><br>
-                        <span class="text-muted"># Configure LLM provider in App Settings</span>
-                    </div>
-                </div>
-
-                <div class="prerequisites-box fade-up" style="transition-delay: 0.5s;">
-                    <h4>Prerequisites</h4>
-                    <ul class="prerequisites-list">
-                        <li>Docker &amp; Docker Compose</li>
-                        <li>An LLM API key (OpenAI, Google GenAI, or Anthropic)</li>
-                        <li>A 32-byte Hex string (for secure API key encryption)</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="pricing" class="container">
-            <div class="section-header fade-up">
-                <h2 class="section-title">Plans &amp; <span class="text-primary">Pricing</span></h2>
-                <p class="section-subtitle">Source-available at its core, with enterprise options for commercial scale.
-                </p>
-            </div>
-
-            <div class="pricing-toggle fade-up" style="transition-delay: 0.1s;">
-                <button class="toggle-btn active" id="btn-licenses">Licenses</button>
-                <button class="toggle-btn" id="btn-consulting">Consulting</button>
-            </div>
-
-            <div class="pricing-grid" id="licenses-content">
-                <div class="pricing-card fade-up" style="transition-delay: 0.2s;">
-                    <h3>Community Edition</h3>
-                    <p class="subtitle">Sustainable Use License</p>
-
-                    <div class="pricing-price">Free</div>
-                    <p class="price-subtitle">Self-hosted forever</p>
-
-                    <ul class="pricing-features">
-                        <li><span class="feature-check">&#10003;</span> All core features included</li>
-                        <li><span class="feature-check">&#10003;</span> Self-host on your infrastructure</li>
-                        <li><span class="feature-check">&#10003;</span> Bring your own LLM</li>
-                        <li><span class="feature-check">&#10003;</span> Unlimited users &amp; workspaces</li>
-                        <li><span class="feature-check">&#10003;</span> Community support</li>
-                        <li><span class="feature-check">&#10003;</span> Modify for internal use</li>
-                    </ul>
-
-                    <a href="#up-and-running" class="btn btn-outline"
-                        style="background-color: #1f2229; border: none;">Get Started</a>
-                </div>
-
-                <div class="pricing-card enterprise fade-up" style="transition-delay: 0.3s;">
-                    <div class="pricing-badge">Enterprise</div>
-                    <h3>Commercial License</h3>
-                    <p class="subtitle">For SaaS &amp; resale use cases</p>
-
-                    <div class="pricing-price">Custom</div>
-                    <p class="price-subtitle">Contact for pricing</p>
-
-                    <ul class="pricing-features">
-                        <li><span class="feature-check">&#10003;</span> Everything in Community Edition</li>
-                        <li><span class="feature-check">&#10003;</span> Multi-tenant SaaS rights</li>
-                        <li><span class="feature-check">&#10003;</span> Commercial redistribution</li>
-                        <li><span class="feature-check">&#10003;</span> Priority support &amp; SLA</li>
-                        <li><span class="feature-check">&#10003;</span> Production roadmap input</li>
-                        <li><span class="feature-check">&#10003;</span> Direct access to dev team</li>
-                    </ul>
-
-                    <a href="#contact" id="btn-contact-sales" class="btn btn-primary">Contact Sales</a>
-                </div>
-            </div>
-
-            <div class="pricing-grid" id="consulting-content" style="display: none; max-width: 450px;">
-                <div class="pricing-card fade-up visible" style="transition-delay: 0.2s;">
-                    <h3>Consulting Hours</h3>
-                    <p class="subtitle" style="margin-bottom: 1.5rem; padding-bottom: 1.5rem;">Need help getting
-                        started, designing your process architecture, or integrating ProcessAce into your stack?</p>
-
-                    <ul class="pricing-features">
-                        <li><span class="feature-check">&#10003;</span> Onboarding &amp; setup assistance</li>
-                        <li><span class="feature-check">&#10003;</span> Custom integration development</li>
-                        <li><span class="feature-check">&#10003;</span> Process architecture consulting</li>
-                        <li><span class="feature-check">&#10003;</span> Infrastructure &amp; deployment support</li>
-                        <li><span class="feature-check">&#10003;</span> Training workshops for your team</li>
-                        <li><span class="feature-check">&#10003;</span> Intelligent Process Automation Design</li>
-                        <li><span class="feature-check">&#10003;</span> Intelligent Process Automation Development</li>
-                    </ul>
-
-                    <a href="#contact" id="btn-book-consultation" class="btn btn-primary">
-                        Book a Consultation
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            style="margin-left: 0.25rem;">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <line x1="10" y1="14" x2="21" y2="3"></line>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="container">
-            <div class="section-header fade-up">
-                <h2 class="section-title">Get in <span class="text-primary">Touch</span></h2>
-                <p class="section-subtitle">Have questions about ProcessAce or need consulting? Send a message.</p>
-            </div>
-
-            <div class="contact-container fade-up" style="transition-delay: 0.1s;">
-                <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
-
-                    <input type="hidden" name="access_key" value="5882df8d-d77c-4841-8582-515fc7459911">
-
-                    <input type="hidden" name="redirect" value="https://processace.com">
-
-                    <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" name="name" required placeholder="Your name">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required placeholder="Your email">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" required
-                            placeholder="How can we help you?"></textarea>
-                    </div>
-
-                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-
-                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
-                </form>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="#" class="logo">
-                        <img src="/assets/processace-logo-white.png" width="30" height="30" alt="ProcessAce Logo">
-                        ProcessAce
-                    </a>
-                    <p>Source-available, self-hosted process discovery and documentation engine.</p>
-                </div>
-
-                <div>
-                    <h4>Resources</h4>
-                    <div class="footer-links">
-                        <a href="https://github.com/jgleiser/processace">GitHub Repository</a>
-                        <a href="https://github.com/jgleiser/processace/tree/main/docs">Documentation</a>
-                        <a href="https://github.com/jgleiser/processace/blob/main/docs/api_reference.md">API
-                            Reference</a>
-                    </div>
-                </div>
-
-                <div>
-                    <h4>Legal & Licensing</h4>
-                    <div class="footer-links">
-                        <a href="https://github.com/jgleiser/processace/blob/main/LICENSE.md">Sustainable Use
-                            License</a>
-                        <a href="https://github.com/jgleiser/processace/blob/main/COMMERCIAL_LICENSE.md">Commercial
-                            License</a>
-                        <a href="https://github.com/jgleiser/processace/blob/main/SECURITY.md">Security Policy</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; <span id="year"></span> ProcessAce. Source-available under the Sustainable Use License.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="/scripts/landing.js"></script>
+<section id="contacto" class="pair mist">
+  <div><small>Solicitar demo · PPI</small><h2>¿Qué proceso quieres mejorar?</h2><p>Muéstranos dónde se detiene el trabajo. En la demo veremos cómo documentar ese flujo y comparar alternativas.</p></div>
+  <form class="panel" action="https://api.web3forms.com/submit" method="post">
+    <input type="hidden" name="access_key" value="5882df8d-d77c-4841-8582-515fc7459911">
+    <input type="hidden" name="subject" value="Contacto comercial · ProcessAce PPI">
+    <input type="hidden" name="producto" value="PPI">
+    <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+    <label>Nombre y apellido<input name="name" autocomplete="name" required maxlength="120" placeholder="Tu nombre"></label>
+    <label>Correo corporativo<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="nombre@empresa.com"></label>
+    <label>Empresa<input name="empresa" autocomplete="organization" required maxlength="160" placeholder="Nombre de tu empresa"></label>
+    <label>Me interesa<select name="interes"><option>Demo de PPI</option><option>Starter</option><option>Plus</option><option>Pro</option></select></label>
+    <label>¿Qué necesitas resolver?<textarea name="message" rows="3" maxlength="3000" required placeholder="Cuéntanos brevemente tu caso"></textarea></label>
+    <button class="btn" type="submit">Solicitar demo de PPI →</button>
+    <div role="status"></div>
+    <div class="note">Usaremos tus datos para responder a tu solicitud. <a href="#privacidad">Privacidad</a></div>
+  </form>
+</section>
+</main>
+<footer>
+  <div class="foot">
+    <div><a class="logo" href="/"><img src="/assets/processace-logo-white.png" width="42" height="42" alt="">ProcessAce</a><p>Procesos y documentos</p></div>
+    <div><b>Productos</b><a href="/ppi/" aria-current="page">PPI</a><a href="/pdms/">PDMS</a></div>
+    <div><b>Explorar</b><a href="#como">Cómo funciona</a><a href="#casos">Casos de uso</a><a href="#planes">Planes</a></div>
+    <div><b>Contacto</b><a href="#contacto">Solicitar demo</a></div>
+  </div>
+  <div class="fine">© 2026 ProcessAce
+    <details id="privacidad"><summary>Privacidad</summary>Al enviar el formulario, compartes tu nombre, correo, empresa y consulta con ProcessAce a través de Web3Forms para que podamos responderte. Evita incluir datos sensibles o documentos de clientes. Puedes solicitar la actualización o eliminación de tus datos por este mismo canal.</details>
+    <details><summary>Términos de uso</summary>Los ejemplos y cifras son ilustrativos. La disponibilidad, los límites y las condiciones de cada plan se confirman en la propuesta comercial. Solicitar una demo no genera una contratación.</details>
+  </div>
+</footer>
 </body>
-
 </html>
