@@ -12,12 +12,55 @@
   <link rel="icon" href="/assets/favicon.ico">
   <link rel="stylesheet" href="/styles/styles.css">
   <script defer src="/scripts/site.js"></script>
+  <meta name="robots" content="max-image-preview:large">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://processace.com/#organization",
+      "@type": "Organization",
+      "name": "ProcessAce",
+      "legalName": "ProcessAce Solutions SpA",
+      "url": "https://processace.com/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "CL"
+      }
+    },
+    {
+      "@id": "https://processace.com/#website",
+      "@type": "WebSite",
+      "name": "ProcessAce",
+      "url": "https://processace.com/",
+      "publisher": {
+        "@id": "https://processace.com/#organization"
+      },
+      "inLanguage": [
+        "es",
+        "en"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://processace.com/en/terms/#page",
+      "url": "https://processace.com/en/terms/",
+      "name": "Terms of use | ProcessAce Solutions",
+      "description": "Conditions for accessing processace.com, using its examples and content, and making sales inquiries.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://processace.com/#website"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 <a class="skip" href="#contenido">Skip to content</a>
 <header>
   <a class="logo" href="/en/"><img src="/assets/processace-logo-white.png" width="42" height="42" alt="">ProcessAce</a>
-  <nav aria-label="Products"><a href="/en/ppi/">PPI</a><a href="/en/pdms/">PDMS</a></nav>
+  <nav aria-label="Products"><a href="/en/">PPI</a><a href="/en/pdms/">PDMS</a></nav>
   <a class="language" href="/terminos/" hreflang="es" aria-label="Switch to Spanish" title="Switch to Spanish">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>ES
   </a>
@@ -56,9 +99,9 @@
 <footer>
   <div class="foot">
     <div><a class="logo" href="/en/"><img src="/assets/processace-logo-white.png" width="42" height="42" alt="">ProcessAce</a><p>Processes and documents</p></div>
-    <div><b>Products</b><a href="/en/ppi/">PPI</a><a href="/en/pdms/">PDMS</a></div>
+    <div><b>Products</b><a href="/en/">PPI</a><a href="/en/pdms/">PDMS</a></div>
     <div><b>Explore</b><a href="/en/#como">How it works</a><a href="/en/#casos">Use cases</a><a href="/en/#planes">Plans</a></div>
-    <div><b>Contact</b><a href="/en/#contacto">Request a demo</a></div>
+    <div><b>Contact</b><a href="/en/about/">About ProcessAce</a><a href="/en/#contacto">Request a demo</a></div>
   </div>
   <div class="fine">
     <span>© 2026 ProcessAce Solutions</span>

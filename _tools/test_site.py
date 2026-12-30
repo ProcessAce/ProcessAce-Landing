@@ -32,6 +32,9 @@ def check_page(page, path):
     canonical = "https://processace.com" + ("/en" if english else "") + ("/pdms/" if pdms else "/")
     assert page.locator('link[rel=canonical]').get_attribute("href") == canonical
     assert page.evaluate("Array.from(document.links).every(a => !a.hash || a.pathname !== location.pathname || document.querySelector(a.hash))")
+    assert page.locator("#faq summary").count() == 3
+    page.locator("#faq summary").first.click()
+    assert page.locator("#faq details[open] p").is_visible()
     for width in [1440, 1024, 921, 850, 768, 390, 320]:
         page.set_viewport_size({"width": width, "height": 860})
         page.evaluate("document.fonts.ready")
@@ -107,6 +110,7 @@ def check_preferences(page):
 
 def check_languages(page):
     pairs = [("/", "/en/"), ("/ppi/", "/en/ppi/"), ("/pdms/", "/en/pdms/"),
+             ("/empresa/", "/en/about/"),
              ("/privacidad/", "/en/privacy/"), ("/terminos/", "/en/terms/")]
     for es, en in pairs:
         page.goto(origin + es)
