@@ -41,3 +41,15 @@ Antes de publicar, validar el buzón de privacidad, los plazos de eliminación d
 y la configuración de Web3Forms, incluidos proveedores y transferencias. Revisar el
 artículo 14 ter de la Ley 19.628 reformada antes del 15 de octubre de 2027, incluida
 la identificación del representante legal y del encargado de prevención si corresponde.
+
+## Imágenes para compartir
+
+Las páginas de producto incluyen Open Graph y Twitter Cards en el HTML estático.
+La portada y el alias PPI comparten imagen en cada idioma. PDMS usa su propio
+banner. Los PNG de 1200 × 630 están en assets/social/. El archivo histórico
+assets/og-image.png mantiene una copia de PPI en español para enlaces anteriores.
+
+Al renovar las imágenes, incrementa la versión del nombre, actualiza las URL
+absolutas y el texto alternativo en ambos idiomas, sincroniza los alias de PPI y
+ejecuta `python3 _tools/test_social.py`. Tras publicar, revisa los enlaces en
+[LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/).
