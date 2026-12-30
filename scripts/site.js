@@ -19,7 +19,17 @@ const banner = document.createElement('aside');
 banner.className = 'cookies';
 banner.hidden = true;
 banner.setAttribute('aria-labelledby', 'cookie-title');
-banner.innerHTML = `
+banner.innerHTML = document.documentElement.lang === 'en' ? `
+  <div>
+    <h2 id="cookie-title">Your cookie preference</h2>
+    <p>If you accept, we use one first-party cookie to remember your choice for 180 days.
+    If you reject, we remember your choice only in this tab. We use no analytics or advertising cookies.
+    <a href="/en/privacy/#cookies">Learn more</a></p>
+  </div>
+  <div class="choices">
+    <button type="button" data-choice="no">Reject</button>
+    <button type="button" data-choice="yes">Accept</button>
+  </div>` : `
   <div>
     <h2 id="cookie-title">Tu preferencia de cookies</h2>
     <p>Si aceptas, usamos una cookie propia durante 180 días para recordar tu elección.
@@ -80,3 +90,12 @@ banner.addEventListener('click', event => {
 window.addEventListener('resize', () => showBanner(!banner.hidden));
 window.addEventListener('pageshow', () => showBanner(!hasChoice()));
 showBanner(!hasChoice());
+
+// Equivalent sections share fragment IDs across languages.
+const languageLink = document.querySelector('.language');
+function syncSection() {
+  const id = location.hash.slice(1);
+  languageLink.hash = id && document.getElementById(id) ? id : '';
+}
+window.addEventListener('hashchange', syncSection);
+syncSection();
