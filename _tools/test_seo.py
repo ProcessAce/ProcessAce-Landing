@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://processace.com/"
 PAIRS = [("", "en/"), ("pdms/", "en/pdms/"), ("empresa/", "en/about/"),
          ("consultoria/", "en/consulting/"),
+         ("consultoria/cio-fraccional/", "en/consulting/fractional-cio/"),
+         ("consultoria/transformacion-de-procesos/", "en/consulting/process-transformation/"),
+         ("consultoria/integracion-de-sistemas/", "en/consulting/systems-integration/"),
          ("privacidad/", "en/privacy/"), ("terminos/", "en/terms/")]
 
 
@@ -76,10 +79,17 @@ class Discovery(unittest.TestCase):
                 descriptions.add(page["description"])
                 orgs = {x["@id"]: x["legalName"] for x in graph if x["@type"] == "Organization"}
                 self.assertEqual(orgs[BASE + "#organization"], "ProcessAce Solutions SpA")
-                if es in ("consultoria/", "empresa/"):
+                if es.startswith("consultoria/") or es == "empresa/":
                     self.assertEqual(orgs[BASE + "#consulting"], "ProcessAce Consulting SpA")
-                if es == "consultoria/":
+                if es.startswith("consultoria/"):
                     service = entities["Service"]
+                    self.assertEqual(service["@id"], BASE + es + "#service")
+                    if es != "consultoria/":
+                        hub = BASE + ("consultoria/" if lang == "es" else "en/consulting/")
+                        self.assertIn(url, [urljoin(hub, a["href"]) for a in routes[hub].tags["a"]])
+                        self.assertEqual(service["url"], url)
+                        self.assertEqual(service["name"], p.one("strong", **{"class": "name"})["text"])
+                        self.assertEqual(entities["BreadcrumbList"]["itemListElement"][-1]["item"], url)
                     self.assertEqual(service["provider"]["@id"], BASE + "#consulting")
                     self.assertEqual(page["mainEntity"]["@id"], service["@id"])
                     self.assertEqual(p.one("meta", property="og:url")["content"], url)

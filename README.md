@@ -8,6 +8,20 @@ GitHub Pages sirve HTML estático sin compilación. Se conserva el dominio de CN
 - Estilos y comportamiento compartidos en styles/styles.css y scripts/landing.js.
 - Inter se sirve localmente en tres pesos con su licencia en assets/Inter-LICENSE.txt.
 
+## Especialidades de consultoría
+
+| Servicio | Español | Inglés |
+| --- | --- | --- |
+| CIO fraccional | /consultoria/cio-fraccional/ | /en/consulting/fractional-cio/ |
+| Procesos | /consultoria/transformacion-de-procesos/ | /en/consulting/process-transformation/ |
+| Integraciones | /consultoria/integracion-de-sistemas/ | /en/consulting/systems-integration/ |
+
+Las páginas son estáticas. Cada traducción comparte el identificador de Service
+de su especialidad con la versión española. Actualiza también el enlace desde
+la página general, el selector, llms.txt, sitemap.xml y las imágenes sociales.
+Los ejemplos de scripts/specialties.js funcionan localmente. El formulario
+reutiliza scripts/landing.js y distingue la especialidad y el idioma en el asunto.
+
 ## Idiomas
 
 Las páginas son estáticas. Actualiza ambas versiones cuando cambien el contenido, los formularios o los avisos legales. Las rutas /privacidad/ y /terminos/ corresponden a /en/privacy/ y /en/terms/. El selector utiliza enlaces directos y conserva las secciones con identificadores compartidos. La preferencia de cookies se comparte entre idiomas. No hay redirección automática por idioma del navegador.
@@ -76,7 +90,7 @@ python3 _tools/test_site.py
 ```
 
 Después del despliegue, verifica por HTTPS /robots.txt, /llms.txt y /sitemap.xml.
-Comprueba las doce URL canónicas y el JSON-LD publicado en validator.schema.org.
+Comprueba las dieciocho URL canónicas y el JSON-LD publicado en validator.schema.org.
 Con acceso de propietario, envía https://processace.com/sitemap.xml a Google
 Search Console y Bing Webmaster Tools. Inspecciona las portadas, PDMS, consultoría y la
 empresa en ambos idiomas. Comprueba el canonical seleccionado, la respuesta

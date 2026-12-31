@@ -1,0 +1,253 @@
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 60px);
+  border-bottom: 1px solid #dae1ee;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.switch a {
+  padding: 16px 0;
+  border-bottom: 3px solid transparent;
+  color: #52627d;
+}
+.switch a:hover,
+.switch a[aria-current] {
+  border-color: #285ce6;
+  color: #285ce6;
+}
+.advisory h1 {
+  font-size: clamp(40px, 4.25vw, 69px);
+}
+.advisory em {
+  display: block;
+}
+.board {
+  position: relative;
+  overflow: hidden;
+}
+.board:before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, #275be2, #90bcff);
+}
+.board h2 {
+  font-size: clamp(24px, 2.2vw, 35px);
+  margin: 10px 0 26px;
+}
+.board p {
+  font-size: 15px;
+  max-width: 100%;
+  line-height: 1.48;
+}
+.options {
+  display: flex;
+  gap: 6px;
+  background: #edf2fa;
+  padding: 5px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+.options button {
+  flex: 1;
+  border: 0;
+  background: none;
+  padding: 11px 4px;
+  border-radius: 8px;
+  font: 500 15px Inter;
+  letter-spacing: -0.03em;
+  color: #52627d;
+  cursor: pointer;
+}
+.options button[aria-pressed="true"] {
+  background: white;
+  color: #2053d6;
+  box-shadow: 0 2px 6px #20376920;
+}
+.board h3 {
+  font-size: 22px;
+  margin: 16px 0;
+}
+.fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 16px;
+  border-top: 1px solid #e2e8f3;
+  padding: 13px 0;
+}
+.fact b {
+  text-align: right;
+}
+.action {
+  background: #eef4ff;
+  padding: 17px 19px;
+  border-radius: 12px;
+  font-size: 16px;
+  line-height: 1.44;
+}
+.action b {
+  display: block;
+  color: #2054d7;
+  margin-bottom: 3px;
+}
+.flow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 9px;
+  position: relative;
+  margin: 26px 0;
+}
+.flow > div {
+  font-size: 15px;
+  text-align: center;
+  z-index: 1;
+}
+.flow:before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  height: 2px;
+  left: 16%;
+  right: 16%;
+  background: #bed0f8;
+}
+.flow b {
+  display: block;
+  margin: 7px 0 3px;
+}
+.flow i {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin: auto;
+  border-radius: 50%;
+  background: #2759db;
+  color: white;
+  font: 700 20px Inter;
+  border: 3px solid white;
+}
+.flow .warn {
+  background: #ffedce;
+  color: #8e5100;
+}
+.board .gain {
+  margin: 14px 0 0;
+}
+.board input {
+  margin: 6px 0 13px;
+}
+.board .source {
+  color: #576989;
+  font-size: 13px;
+}
+.navy .tiles {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 50px;
+}
+.offer h2 {
+  max-width: 30ch;
+}
+.navy h3 {
+  color: white;
+}
+.navy article small {
+  color: #94baff;
+}
+.scope {
+  margin-top: 28px;
+  font-size: 16px;
+}
+.alt article a {
+  margin-top: 0;
+}
+.note a {
+  color: #2054d7;
+}
+@media (max-width: 920px) {
+  .navy .tiles {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .advisory h1 {
+    max-width: 18ch;
+  }
+  .hero .board {
+    margin: 36px auto 0;
+  }
+}
+@media (max-width: 590px) {
+  .switch {
+    font-size: 13px;
+    gap: 14px;
+  }
+  .switch a {
+    padding: 12px 0;
+  }
+  .options button,
+  .flow > div {
+    font-size: 13px;
+  }
+  .options {
+    gap: 2px;
+  }
+  .advisory h1 {
+    font-size: clamp(33px, 9.7vw, 42px);
+  }
+  .board {
+    padding: 17px;
+  }
+  .fact,
+  .action {
+    font-size: 14px;
+  }
+  .hero .name {
+    font-size: 16px;
+  }
+  .name:before {
+    display: none;
+  }
+  .flow {
+    gap: 4px;
+  }
+  .board h2 {
+    margin-bottom: 18px;
+  }
+  .switch {
+    letter-spacing: -0.04em;
+  }
+}
+@media (max-width: 360px) {
+  .switch {
+    gap: 9px;
+    font-size: 12px;
+  }
+  .options button {
+    font-size: 12px;
+  }
+  .board {
+    padding: 14px;
+  }
+  .flow > div {
+    font-size: 12px;
+  }
+}
+
+.options[hidden],
+.scene[hidden] {
+  display: none;
+}
+.switch a:focus-visible,
+.options button:focus-visible {
+  outline: 3px solid #2452c1;
+  outline-offset: 2px;
+}
+.scene + .scene {
+  margin-top: 16px;
+}

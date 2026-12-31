@@ -149,11 +149,52 @@ def check_consulting(page):
         assert page.url.endswith("/#cio")
 
 
+SPECIALTIES = [
+    ("/consultoria/cio-fraccional/", "/en/consulting/fractional-cio/"),
+    ("/consultoria/transformacion-de-procesos/", "/en/consulting/process-transformation/"),
+    ("/consultoria/integracion-de-sistemas/", "/en/consulting/systems-integration/"),
+]
+
+
+def check_specialties(page):
+    for pair in SPECIALTIES:
+        for path in pair:
+            page.goto(origin + path)
+            english = path.startswith("/en/")
+            assert page.locator(".switch a[aria-current]").get_attribute("href") == path
+            assert page.locator("#faq details").count() == 3
+            service = page.locator("strong.name").inner_text()
+            assert page.input_value("[name=servicio]") == service
+            assert page.input_value("[name=subject]").endswith(service + (" (EN)" if english else " (ES)"))
+            if "transform" in path:
+                assert page.inner_text("#delta") == "30 h"
+                page.press("#s1", "Home")
+                assert page.input_value("#s2") == "0"
+                assert page.inner_text("#delta") == "0 h"
+                page.press("#s1", "End")
+                assert page.inner_text("#delta") == "200 h"
+                page.press("#s2", "End")
+                assert page.inner_text("#delta") == "0 h"
+            else:
+                assert page.locator(".options button").count() == 3
+                for i, button in enumerate(page.locator(".options button").all()):
+                    button.click()
+                    assert button.get_attribute("aria-pressed") == "true"
+                    assert page.locator(".scene:visible").count() == 1
+                    assert page.locator(".scene").nth(i).is_visible()
+            page.click(".actions .btn")
+            check_form(page, english, "Consulting")
+            assert service in calls[-1]
+            page.click("header .language")
+            assert page.url == origin + pair[0 if english else 1] + "#contacto"
+            print(path, "OK")
+
+
 def check_languages(page):
     pairs = [("/", "/en/"), ("/ppi/", "/en/ppi/"), ("/pdms/", "/en/pdms/"),
              ("/empresa/", "/en/about/"), ("/consultoria/", "/en/consulting/"),
              ("/privacidad/", "/en/privacy/"), ("/terminos/", "/en/terms/")]
-    for es, en in pairs:
+    for es, en in pairs + SPECIALTIES:
         page.goto(origin + es)
         for lang, target in [("en", en), ("es", es)]:
             page.click("header .language")
@@ -197,9 +238,10 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright()
     shared_key = page.input_value("[name=access_key]")
     assert shared_key
     check_consulting(page)
+    check_specialties(page)
     for path in ["/", "/ppi/", "/pdms/", "/es/", "/en/", "/en/ppi/", "/en/pdms/"]:
         check_page(page, path)
     assert not errors, errors
-    assert len(calls) == 18
+    assert len(calls) == 30
     browser.close()
     server.shutdown()
