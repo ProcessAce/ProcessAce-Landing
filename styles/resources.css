@@ -42,7 +42,12 @@ h1 span{color:#285ce6}
 .reading article{font-size:18px;line-height:1.8}
 .reading p:first-child{font-size:21px;line-height:1.6}
 .reading h2{font-size:31px;margin:40px 0 14px;scroll-margin-top:26px}
-.reading li{padding:4px}
+/* Keep article lists independent of the pricing checklists. */
+.reading :is(ol,ul) {padding-inline-start:1.5em}
+.reading ul {list-style:disc}
+.reading li {display:list-item;padding-inline-start:.25em}
+.reading li::before {content:none}
+.reading li::marker {color:#2155ce;font-weight:bold}
 .reading aside div{position:sticky;top:25px;padding:20px;background:#f5f8ff;border-radius:14px}
 .reading aside a{display:block;margin:13px 0;font-size:15px}
 .reading aside p{font-size:14px;color:#506079;overflow-wrap:anywhere}
@@ -78,7 +83,26 @@ td,th{padding:10px}
 .library .reading article {min-width:0}
 .library .reading aside a {white-space:normal}
 .library .reading .grid {overflow-wrap:normal}
-.library table {min-width:520px}
+.library table {margin-top:0}
+.library .grid {margin-block:1.2em}
+.library .grid :is(th,td):last-child {text-align:left}
+.library table:has(th:nth-child(3)) {min-width:520px}
+@media (max-width:580px) {
+  .library .grid:has(th:nth-child(3))::before {
+    content:"Desliza la tabla para ver todas las columnas →";
+    display:block;
+    position:sticky;
+    left:0;
+    font-size:14px;
+    color:#475975;
+    margin-bottom:8px;
+  }
+  html:lang(en) .library .grid:has(th:nth-child(3))::before {
+    content:"Swipe the table to see all columns →";
+  }
+  .library .guide-search input[type=search] {width:100%}
+  .library .cta {text-wrap:balance}
+}
 @media (prefers-reduced-motion:reduce) {
   .card:hover {transform:none}
 }

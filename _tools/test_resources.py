@@ -1,9 +1,16 @@
-"""Run with a local HTTP server on port 8000."""
+"""Verify guide navigation and layout with Playwright on a loopback server."""
 import os
-from playwright.sync_api import sync_playwright
-from resources import GUIDES, HUB
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 
-with sync_playwright() as pw:
+from playwright.sync_api import expect, sync_playwright
+from resources import GUIDES, HUB, ROOT
+
+handler = partial(SimpleHTTPRequestHandler, directory=str(ROOT))
+with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server, sync_playwright() as pw:
+    origin = f'http://127.0.0.1:{server.server_port}'
+    Thread(target=server.serve_forever, daemon=True).start()
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
     page = browser.new_page()
     errors = []
@@ -12,8 +19,8 @@ with sync_playwright() as pw:
         page.set_viewport_size({'width': width, 'height': 900})
         for lang, hub in HUB.items():
             paths = [hub]+[g[lang]['url'] for g in GUIDES]
-            for path in paths:
-                page.goto('http://localhost:8000' + path)
+            for index, path in enumerate(paths):
+                page.goto(origin + path)
                 page.evaluate('document.fonts.ready')
                 if page.locator('[data-choice="no"]').is_visible():
                     page.locator('[data-choice="no"]').click()
@@ -31,7 +38,20 @@ with sync_playwright() as pw:
                     assert cards.count() == 1
                 else:
                     assert page.locator('.related .card').count() == 2
+                    # Pricing styles must not convert numbered steps into flex rows.
+                    for item in page.locator('article li').all():
+                        expect(item).to_have_css('display', 'list-item')
+                    other = 'en' if lang == 'es' else 'es'
+                    target = origin + GUIDES[index - 1][other]['url'] + '#sec1'
                     page.locator('.reading aside a').first.click()
-                    assert page.locator('.language').get_attribute('href').endswith('#sec1')
+                    # hashchange updates the language link asynchronously.
+                    link = page.locator('.language')
+                    expect(link).to_have_attribute('href', target)
+                    if width in (390, 1440):
+                        link.click()
+                        expect(page).to_have_url(target)
+                        expect(page.locator('#sec1')).to_be_in_viewport()
+            print(width, lang, 'OK', flush=True)
+    server.shutdown()
     assert not errors, errors
     browser.close()

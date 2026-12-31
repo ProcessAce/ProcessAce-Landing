@@ -108,5 +108,5 @@ Incluye el HTML resultante en el mismo commit. GitHub Pages lo sirve directament
 
 Comprueba la generación con `python3 _tools/resources.py --check`. Si agregas rutas,
 actualiza sitemap.xml, llms.txt, las imágenes por tema, filtros y enlaces comerciales.
-Con el servidor local en el puerto 8000, ejecuta `python3 _tools/test_resources.py`
-para probar búsqueda, filtros, secciones y anchos de pantalla con Playwright.
+Ejecuta `python3 _tools/test_resources.py`
+para probar búsqueda, filtros, secciones y anchos de pantalla con Playwright. La prueba inicia su propio servidor local.
