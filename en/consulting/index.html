@@ -98,6 +98,7 @@
         ]
       }
     </script>
+    <script defer src="/scripts/landing.js"></script>
     <script defer src="/scripts/consulting.js"></script>
   </head>
   <body>
@@ -348,17 +349,22 @@
             sensitive data or internal documents.
           </p>
         </div>
-        <form class="panel">
-          <p role="status">The consulting contact form is not yet available.</p>
-          <label>Full name<input disabled required /></label>
-          <label>Work email<input disabled type="email" required /></label>
-          <label>Company<input disabled required /></label>
-          <label>Challenge and goal<textarea disabled rows="3" required></textarea></label>
-          <label class="consent"
-            ><input disabled type="checkbox" required /><span
-              >I authorize ProcessAce Consulting SpA to contact me about this request.</span
-            ></label
-          ><button disabled type="button" class="btn">Request a meeting →</button>
+        <form class="panel" action="https://api.web3forms.com/submit" method="post">
+          <input type="hidden" name="access_key" value="5882df8d-d77c-4841-8582-515fc7459911">
+          <input type="hidden" name="subject" value="Meeting request · ProcessAce Consulting SpA (EN)">
+          <input type="hidden" name="producto" value="Consulting">
+          <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+          <label>Full name<input name="name" autocomplete="name" required maxlength="120" placeholder="Your name"></label>
+          <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@company.com"></label>
+          <label>Company<input name="empresa" autocomplete="organization" required maxlength="160" placeholder="Company name"></label>
+          <label>Challenge and goal<textarea name="message" rows="3" maxlength="3000" required placeholder="Tell us briefly about your situation"></textarea></label>
+          <label class="consent">
+            <input type="checkbox" required name="consentimiento" value="Contact v1.1 EN · ProcessAce Consulting SpA · 2026-12-30">
+            <span>I authorize ProcessAce Consulting SpA to process my data to respond to this request, as described in the <a href="/en/privacy/" target="_blank" rel="noopener">privacy policy</a>.</span>
+          </label>
+          <button class="btn" type="submit">Request a meeting →</button>
+          <div role="status"></div>
+          <div class="note">Please leave out sensitive or confidential information. You can withdraw your consent by emailing <a href="mailto:privacy@processace.com">privacy@processace.com</a>.</div>
         </form>
       </section>
     </main>

@@ -23,7 +23,7 @@ Un envío real genera un correo. Para las pruebas automáticas intercepta la sol
 a https://api.web3forms.com/submit y simula tanto éxito como error.
 Los valores de los ejemplos son ilustrativos. No se publican precios de prueba.
 
-El formulario de consultoría está desactivado hasta confirmar el destinatario, el canal de privacidad y los avisos de ProcessAce Consulting SpA. No publicar esta revisión sin resolver el contacto.
+Los formularios comparten Web3Forms y el canal de privacidad privacy@processace.com. El asunto y el consentimiento distinguen las solicitudes de PPI y PDMS (ProcessAce Solutions SpA) de las reuniones de consultoría (ProcessAce Consulting SpA). Mantén el detalle del proveedor en las políticas de privacidad en ambos idiomas.
 
 ## Pruebas de navegador (opcionales)
 

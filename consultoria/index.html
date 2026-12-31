@@ -104,6 +104,7 @@
         ]
       }
     </script>
+    <script defer src="/scripts/landing.js"></script>
     <script defer src="/scripts/consulting.js"></script>
   </head>
   <body>
@@ -358,17 +359,22 @@
             general, sin datos sensibles ni documentos internos.
           </p>
         </div>
-        <form class="panel">
-          <p role="status">El formulario de consultoría aún no está habilitado.</p>
-          <label>Nombre y apellido<input disabled required /></label>
-          <label>Correo corporativo<input disabled type="email" required /></label>
-          <label>Empresa<input disabled required /></label>
-          <label>Desafío y objetivo<textarea disabled rows="3" required></textarea></label>
-          <label class="consent"
-            ><input disabled type="checkbox" required /><span
-              >Autorizo a ProcessAce Consulting SpA a contactarme para responder a esta solicitud.</span
-            ></label
-          ><button disabled type="button" class="btn">Solicitar una reunión →</button>
+        <form class="panel" action="https://api.web3forms.com/submit" method="post">
+          <input type="hidden" name="access_key" value="5882df8d-d77c-4841-8582-515fc7459911">
+          <input type="hidden" name="subject" value="Solicitud de reunión · ProcessAce Consulting SpA">
+          <input type="hidden" name="producto" value="Consulting">
+          <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+          <label>Nombre y apellido<input name="name" autocomplete="name" required maxlength="120" placeholder="Tu nombre"></label>
+          <label>Correo corporativo<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="nombre@empresa.com"></label>
+          <label>Empresa<input name="empresa" autocomplete="organization" required maxlength="160" placeholder="Nombre de tu empresa"></label>
+          <label>Desafío y objetivo<textarea name="message" rows="3" maxlength="3000" required placeholder="Cuéntanos brevemente tu caso"></textarea></label>
+          <label class="consent">
+            <input type="checkbox" required name="consentimiento" value="Contacto v1.1 · ProcessAce Consulting SpA · 2026-12-30">
+            <span>Autorizo a ProcessAce Consulting SpA a tratar mis datos para responder a esta solicitud, según la <a href="/privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</span>
+          </label>
+          <button class="btn" type="submit">Solicitar una reunión →</button>
+          <div role="status"></div>
+          <div class="note">Evita incluir datos sensibles o información confidencial. Puedes retirar tu autorización en <a href="mailto:privacy@processace.com">privacy@processace.com</a>.</div>
         </form>
       </section>
     </main>

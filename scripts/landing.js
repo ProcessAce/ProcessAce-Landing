@@ -6,20 +6,23 @@ const statusBox = form.querySelector('[role="status"]');
 const demoLabel = submit.textContent;
 
 function updateLabel() {
+  statusBox.textContent = '';
+  if (!interest) return;
   const quoteLabel = english ? 'Request a quote →' : 'Solicitar cotización →';
   const planLabel = (english ? 'Ask about ' : 'Consultar plan ') + interest.value + ' →';
   submit.textContent = interest.selectedIndex === 0 ? demoLabel :
     form.elements.producto.value === 'PDMS' ? quoteLabel : planLabel;
-  statusBox.textContent = '';
 }
 
-interest.addEventListener('change', updateLabel);
-document.querySelectorAll('a[href="#contacto"]').forEach(link => {
-  link.addEventListener('click', () => {
-    interest.value = link.dataset.interest || interest.options[0].value;
-    updateLabel();
+if (interest) {
+  interest.addEventListener('change', updateLabel);
+  document.querySelectorAll('a[href="#contacto"]').forEach(link => {
+    link.addEventListener('click', () => {
+      interest.value = link.dataset.interest || interest.options[0].value;
+      updateLabel();
+    });
   });
-});
+}
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
