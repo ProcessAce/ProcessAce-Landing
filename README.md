@@ -3,6 +3,7 @@
 GitHub Pages sirve HTML estático sin compilación. Se conserva el dominio de CNAME.
 
 - Edita PPI en index.html y en/index.html. Ejecuta `python3 _tools/sync.py` para generar /ppi/ y /en/ppi/.
+- ProcessAce Consulting SpA ofrece consultoría en /consultoria/ y /en/consulting/. El simulador de scripts/consulting.js calcula horas localmente sin enviar datos.
 - PDMS se edita en pdms/index.html y en/pdms/index.html. La ruta histórica /es/ dirige a la portada.
 - Estilos y comportamiento compartidos en styles/styles.css y scripts/landing.js.
 - Inter se sirve localmente en tres pesos con su licencia en assets/Inter-LICENSE.txt.
@@ -21,6 +22,8 @@ El formulario reutiliza el identificador público de Web3Forms del sitio anterio
 Un envío real genera un correo. Para las pruebas automáticas intercepta la solicitud
 a https://api.web3forms.com/submit y simula tanto éxito como error.
 Los valores de los ejemplos son ilustrativos. No se publican precios de prueba.
+
+El formulario de consultoría está desactivado hasta confirmar el destinatario, el canal de privacidad y los avisos de ProcessAce Consulting SpA. No publicar esta revisión sin resolver el contacto.
 
 ## Pruebas de navegador (opcionales)
 
@@ -73,9 +76,9 @@ python3 _tools/test_site.py
 ```
 
 Después del despliegue, verifica por HTTPS /robots.txt, /llms.txt y /sitemap.xml.
-Comprueba las diez URL canónicas y el JSON-LD publicado en validator.schema.org.
+Comprueba las doce URL canónicas y el JSON-LD publicado en validator.schema.org.
 Con acceso de propietario, envía https://processace.com/sitemap.xml a Google
-Search Console y Bing Webmaster Tools. Inspecciona las portadas, PDMS y la
+Search Console y Bing Webmaster Tools. Inspecciona las portadas, PDMS, consultoría y la
 empresa en ambos idiomas. Comprueba el canonical seleccionado, la respuesta
 HTTP y la fecha del último rastreo. Solicita una nueva indexación si corresponde.
 No agregues tokens de verificación de ejemplo ni scripts de seguimiento.

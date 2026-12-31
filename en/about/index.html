@@ -1,103 +1,170 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About ProcessAce | ProcessAce Solutions SpA</title>
-  <meta name="description" content="ProcessAce Solutions SpA is a Chilean software company that develops PPI for process documentation and PDMS for business document validation.">
-  <link rel="alternate" hreflang="es" href="https://processace.com/empresa/">
-  <link rel="alternate" hreflang="en" href="https://processace.com/en/about/">
-  <link rel="alternate" hreflang="x-default" href="https://processace.com/empresa/">
-  <link rel="canonical" href="https://processace.com/en/about/">
-  <link rel="icon" href="/assets/favicon.ico">
-  <link rel="stylesheet" href="/styles/styles.css">
-  <script defer src="/scripts/site.js"></script>
-  <meta name="robots" content="max-image-preview:large">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@id": "https://processace.com/#organization",
-      "@type": "Organization",
-      "name": "ProcessAce",
-      "legalName": "ProcessAce Solutions SpA",
-      "url": "https://processace.com/",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "CL"
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About ProcessAce | Software and technology consulting</title>
+    <meta
+      name="description"
+      content="ProcessAce Solutions SpA develops PPI and PDMS. ProcessAce Consulting SpA provides fractional CIO services, process transformation and systems integration."
+    />
+    <link rel="alternate" hreflang="es" href="https://processace.com/empresa/" />
+    <link rel="alternate" hreflang="en" href="https://processace.com/en/about/" />
+    <link rel="alternate" hreflang="x-default" href="https://processace.com/empresa/" />
+    <link rel="canonical" href="https://processace.com/en/about/" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <link rel="stylesheet" href="/styles/styles.css" />
+    <script defer src="/scripts/site.js"></script>
+    <meta name="robots" content="max-image-preview:large" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@id": "https://processace.com/#organization",
+            "@type": "Organization",
+            "name": "ProcessAce",
+            "legalName": "ProcessAce Solutions SpA",
+            "url": "https://processace.com/",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "CL"
+            }
+          },
+          {
+            "@id": "https://processace.com/#website",
+            "@type": "WebSite",
+            "name": "ProcessAce",
+            "url": "https://processace.com/",
+            "publisher": {
+              "@id": "https://processace.com/#organization"
+            },
+            "inLanguage": ["es", "en"]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://processace.com/#consulting",
+            "name": "ProcessAce Consulting",
+            "legalName": "ProcessAce Consulting SpA",
+            "url": "https://processace.com/consultoria/"
+          },
+          {
+            "@type": "AboutPage",
+            "@id": "https://processace.com/en/about/#page",
+            "url": "https://processace.com/en/about/",
+            "name": "About ProcessAce | Software and technology consulting",
+            "description": "ProcessAce Solutions SpA develops PPI and PDMS. ProcessAce Consulting SpA provides fractional CIO services, process transformation and systems integration.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://processace.com/#website"
+            },
+            "mainEntity": [
+              {
+                "@id": "https://processace.com/#organization"
+              },
+              {
+                "@id": "https://processace.com/#consulting"
+              }
+            ]
+          }
+        ]
       }
-    },
-    {
-      "@id": "https://processace.com/#website",
-      "@type": "WebSite",
-      "name": "ProcessAce",
-      "url": "https://processace.com/",
-      "publisher": {
-        "@id": "https://processace.com/#organization"
-      },
-      "inLanguage": [
-        "es",
-        "en"
-      ]
-    },
-    {
-      "@type": "AboutPage",
-      "@id": "https://processace.com/en/about/#page",
-      "url": "https://processace.com/en/about/",
-      "name": "About ProcessAce | ProcessAce Solutions SpA",
-      "description": "ProcessAce Solutions SpA is a Chilean software company that develops PPI for process documentation and PDMS for business document validation.",
-      "inLanguage": "en",
-      "isPartOf": {
-        "@id": "https://processace.com/#website"
-      },
-      "mainEntity": {
-        "@id": "https://processace.com/#organization"
-      }
-    }
-  ]
-}
-  </script>
-</head>
-<body>
-<a class="skip" href="#contenido">Skip to content</a>
-<header>
-  <a class="logo" href="/en/"><img src="/assets/processace-logo-white.png" width="42" height="42" alt="">ProcessAce</a>
-  <nav aria-label="Products"><a href="/en/">PPI</a><a href="/en/pdms/">PDMS</a></nav>
-  <a class="language" href="/empresa/" hreflang="es" aria-label="Switch to Spanish" title="Switch to Spanish">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>ES
-  </a>
-  <button class="toggle" type="button" hidden aria-expanded="false" aria-controls="menu" aria-label="Menu">☰</button>
-  <nav id="menu" aria-label="Sections"><a href="/en/#como">How it works</a><a href="/en/#casos">Use cases</a><a href="/en/#planes">Plans</a><a class="btn" href="/en/#contacto">Request a demo <span class="arrow" aria-hidden="true">↗</span></a></nav>
-</header>
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Skip to content</a>
+    <header>
+      <a class="logo" href="/en/"
+        ><img src="/assets/processace-logo-white.png" width="42" height="42" alt="" />ProcessAce</a
+      >
+      <nav aria-label="Solutions">
+        <a href="/en/">PPI</a><a href="/en/pdms/">PDMS</a><a href="/en/consulting/">Consulting</a>
+      </nav>
+      <a class="language" href="/empresa/" hreflang="es" aria-label="Switch to Spanish" title="Switch to Spanish">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+          <path d="M2 12h20" /></svg
+        >ES
+      </a>
+      <button class="toggle" type="button" hidden aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        ☰
+      </button>
+      <nav id="menu" aria-label="Sections">
+        <a href="/en/#como">How it works</a><a href="/en/#casos">Use cases</a><a href="/en/#planes">Plans</a
+        ><a class="btn" href="/en/#contacto">Request a demo <span class="arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
 
-<main id="contenido" class="legal">
-  <small>ProcessAce Solutions SpA</small>
-  <h1>About ProcessAce</h1>
-  <p>ProcessAce Solutions SpA is a Chilean software company that develops PPI for process documentation and PDMS for business document validation.</p>
-  <h2>What is holding up a purchase?</h2>
-  <p>If a request goes through several approvals, it helps to map the process. If invoice quantities differ from the purchase order, the team needs to check the documents. We build two products to help teams investigate and resolve these problems.</p>
-  <h2>Understand the process</h2>
-  <p>With <a href="/en/">ProcessAce Process Intelligence (PPI)</a>, teams turn interviews and manuals into a workflow map, identify who makes each decision and compare options before automating.</p>
-  <h2>Check the documents</h2>
-  <p>With <a href="/en/pdms/">ProcessAce Document Management System (PDMS)</a>, teams extract data, check records against the originals and review discrepancies before generating new documents.</p>
-  <h2>Tell us about your operation</h2>
-  <p>Request a <a href="/en/#contacto">PPI demo</a> or a <a href="/en/pdms/#contacto">PDMS demo</a>. Describe the problem without sharing confidential data.</p>
-</main>
-<footer>
-  <div class="foot">
-    <div><a class="logo" href="/en/"><img src="/assets/processace-logo-white.png" width="42" height="42" alt="">ProcessAce</a><p>Processes and documents</p></div>
-    <div><b>Products</b><a href="/en/">PPI</a><a href="/en/pdms/">PDMS</a></div>
-    <div><b>Explore</b><a href="/en/#como">How it works</a><a href="/en/#casos">Use cases</a><a href="/en/#planes">Plans</a></div>
-    <div><b>Contact</b><a href="/en/about/">About ProcessAce</a><a href="/en/#contacto">Request a demo</a></div>
-  </div>
-  <div class="fine">
-    <span>© 2026 ProcessAce Solutions</span>
-    <a href="/en/privacy/">Privacy</a>
-    <a href="/en/terms/">Terms of use</a>
-    <button type="button" class="preferences" hidden>Cookie settings</button>
-    <noscript><a href="/en/privacy/#cookies">Cookies</a></noscript>
-  </div>
-</footer>
-</body>
+    <main id="contenido">
+      <section class="corp">
+        <small>ProcessAce</small>
+        <h1>Processes, documents <br /><em>and consulting.</em></h1>
+        <p>
+          ProcessAce Solutions SpA develops PPI and PDMS. ProcessAce Consulting SpA offers fractional CIO services,
+          process transformation and software development.
+        </p>
+      </section>
+      <section class="offer">
+        <h2>What do you need to solve?</h2>
+        <div class="tiles">
+          <article>
+            <small>PPI</small>
+            <h3>Process intelligence</h3>
+            <p>
+              Turn interviews and manuals into BPMN diagrams and RACI matrices. Compare alternatives before
+              investing in automation.
+            </p>
+            <a href="/en/">Explore PPI →</a>
+          </article>
+          <article>
+            <small>PDMS</small>
+            <h3>Document management</h3>
+            <p>
+              Extract data from invoices and shipping documents. Check quantities and review discrepancies against
+              the originals.
+            </p>
+            <a href="/en/pdms/">Explore PDMS →</a>
+          </article>
+          <article>
+            <small>Consulting</small>
+            <h3>Fractional CIO and IT projects</h3>
+            <p>
+              Set technology priorities, redesign processes and connect your systems with ProcessAce Consulting
+              SpA.
+            </p>
+            <a href="/en/consulting/">Explore services →</a>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="foot">
+        <div>
+          <a class="logo" href="/en/"
+            ><img src="/assets/processace-logo-white.png" width="42" height="42" alt="" />ProcessAce</a
+          >
+          <p>Processes and documents</p>
+        </div>
+        <div>
+          <b>Solutions</b><a href="/en/">PPI</a><a href="/en/pdms/">PDMS</a
+          ><a href="/en/consulting/">Consulting</a>
+        </div>
+        <div>
+          <b>Explore</b><a href="/en/#como">How it works</a><a href="/en/#casos">Use cases</a
+          ><a href="/en/#planes">Plans</a>
+        </div>
+        <div>
+          <b>Contact</b><a href="/en/about/">About ProcessAce</a><a href="/en/#contacto">Request a demo</a>
+        </div>
+      </div>
+      <div class="fine">
+        <span>© 2026 ProcessAce Solutions</span>
+        <a href="/en/privacy/">Privacy</a>
+        <a href="/en/terms/">Terms of use</a>
+        <button type="button" class="preferences" hidden>Cookie settings</button>
+        <noscript><a href="/en/privacy/#cookies">Cookies</a></noscript>
+      </div>
+    </footer>
+  </body>
 </html>

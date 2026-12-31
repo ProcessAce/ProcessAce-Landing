@@ -11,6 +11,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://processace.com/"
 PAIRS = [("", "en/"), ("pdms/", "en/pdms/"), ("empresa/", "en/about/"),
+         ("consultoria/", "en/consulting/"),
          ("privacidad/", "en/privacy/"), ("terminos/", "en/terms/")]
 
 
@@ -73,7 +74,15 @@ class Discovery(unittest.TestCase):
                 self.assertEqual(page["description"], p.one("meta", name="description")["content"])
                 titles.add(page["name"])
                 descriptions.add(page["description"])
-                self.assertEqual(entities["Organization"]["legalName"], "ProcessAce Solutions SpA")
+                orgs = {x["@id"]: x["legalName"] for x in graph if x["@type"] == "Organization"}
+                self.assertEqual(orgs[BASE + "#organization"], "ProcessAce Solutions SpA")
+                if es in ("consultoria/", "empresa/"):
+                    self.assertEqual(orgs[BASE + "#consulting"], "ProcessAce Consulting SpA")
+                if es == "consultoria/":
+                    service = entities["Service"]
+                    self.assertEqual(service["provider"]["@id"], BASE + "#consulting")
+                    self.assertEqual(page["mainEntity"]["@id"], service["@id"])
+                    self.assertEqual(p.one("meta", property="og:url")["content"], url)
                 self.assertEqual(entities["WebSite"]["url"], BASE)
                 if es in ("", "pdms/"):
                     app = entities["SoftwareApplication"]

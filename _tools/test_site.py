@@ -32,7 +32,7 @@ def check_page(page, path):
     canonical = "https://processace.com" + ("/en" if english else "") + ("/pdms/" if pdms else "/")
     assert page.locator('link[rel=canonical]').get_attribute("href") == canonical
     assert page.evaluate("Array.from(document.links).every(a => !a.hash || a.pathname !== location.pathname || document.querySelector(a.hash))")
-    assert page.locator("#faq summary").count() == 3
+    assert page.locator("#faq summary").count() == 5
     page.locator("#faq summary").first.click()
     assert page.locator("#faq details[open] p").is_visible()
     for width in [1440, 1024, 921, 850, 768, 390, 320]:
@@ -108,9 +108,26 @@ def check_preferences(page):
     print("Preferences and legal pages OK")
 
 
+def check_consulting(page):
+    for path in ["/consultoria/", "/en/consulting/"]:
+        page.goto(origin + path)
+        assert page.locator("#casos article").count() == 6
+        assert page.locator("#delta").inner_text() == "75 h"
+        page.locator("#ratio").press("End")
+        assert page.locator("#delta").inner_text() == "0 h"
+        page.locator("#ratio").press("Home")
+        page.locator("#volume").press("End")
+        assert page.locator("#delta").inner_text() == "250 h"
+        assert page.locator("#after").inner_text() == "250 h"
+        assert page.locator("form button").is_disabled()
+        page.click('.guide a[href="#cio"]')
+        page.click("header .language")
+        assert page.url.endswith("/#cio")
+
+
 def check_languages(page):
     pairs = [("/", "/en/"), ("/ppi/", "/en/ppi/"), ("/pdms/", "/en/pdms/"),
-             ("/empresa/", "/en/about/"),
+             ("/empresa/", "/en/about/"), ("/consultoria/", "/en/consulting/"),
              ("/privacidad/", "/en/privacy/"), ("/terminos/", "/en/terms/")]
     for es, en in pairs:
         page.goto(origin + es)
@@ -153,6 +170,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright()
     page.route("**/*", intercept)
     check_preferences(page)
     check_languages(page)
+    check_consulting(page)
     for path in ["/", "/ppi/", "/pdms/", "/es/", "/en/", "/en/ppi/", "/en/pdms/"]:
         check_page(page, path)
     assert not errors, errors
