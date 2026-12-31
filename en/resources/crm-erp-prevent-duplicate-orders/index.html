@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prevent duplicate orders between CRM and ERP | ProcessAce</title>
+<meta name="description" content="Distinguish a rejection from an unknown outcome and plan safer retries between CRM and ERP using a stable operation reference and destination checks.">
+<link rel="canonical" href="https://processace.com/en/resources/crm-erp-prevent-duplicate-orders/">
+<link rel="alternate" hreflang="es" href="https://processace.com/recursos/crm-erp-evitar-pedidos-duplicados/">
+<link rel="alternate" hreflang="en" href="https://processace.com/en/resources/crm-erp-prevent-duplicate-orders/">
+<link rel="alternate" hreflang="x-default" href="https://processace.com/recursos/crm-erp-evitar-pedidos-duplicados/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://processace.com/en/resources/crm-erp-prevent-duplicate-orders/">
+<meta property="og:title" content="Prevent duplicate orders between CRM and ERP | ProcessAce">
+<meta property="og:description" content="Distinguish a rejection from an unknown outcome and plan safer retries between CRM and ERP using a stable operation reference and destination checks.">
+<meta property="og:image" content="https://processace.com/assets/social/systems-integration-en-v1.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prevent duplicate orders between CRM and ERP | ProcessAce">
+<meta name="twitter:description" content="Distinguish a rejection from an unknown outcome and plan safer retries between CRM and ERP using a stable operation reference and destination checks.">
+<meta name="twitter:image" content="https://processace.com/assets/social/systems-integration-en-v1.png">
+<link rel="icon" href="/assets/favicon.ico">
+<link rel="stylesheet" href="/styles/styles.css">
+<link rel="stylesheet" href="/styles/resources.css">
+<script defer src="/scripts/site.js"></script>
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://processace.com/#organization",
+      "@type": "Organization",
+      "name": "ProcessAce",
+      "legalName": "ProcessAce Solutions SpA",
+      "url": "https://processace.com/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "CL"
+      }
+    },
+    {
+      "@id": "https://processace.com/#website",
+      "@type": "WebSite",
+      "name": "ProcessAce",
+      "url": "https://processace.com/",
+      "publisher": {
+        "@id": "https://processace.com/#organization"
+      },
+      "inLanguage": [
+        "es",
+        "en"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://processace.com/#consulting",
+      "name": "ProcessAce Consulting",
+      "legalName": "ProcessAce Consulting SpA",
+      "url": "https://processace.com/consultoria/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Resources",
+          "item": "https://processace.com/en/resources/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "The CRM sent the sale but the ERP timed out. How do you avoid a duplicate order?",
+          "item": "https://processace.com/en/resources/crm-erp-prevent-duplicate-orders/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The CRM sent the sale but the ERP timed out. How do you avoid a duplicate order?",
+      "articleSection": "Systems integration",
+      "description": "Distinguish a rejection from an unknown outcome and plan safer retries between CRM and ERP using a stable operation reference and destination checks.",
+      "image": "https://processace.com/assets/social/systems-integration-en-v1.png",
+      "inLanguage": "en",
+      "url": "https://processace.com/en/resources/crm-erp-prevent-duplicate-orders/",
+      "publisher": {
+        "@id": "https://processace.com/#consulting"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://processace.com/en/resources/crm-erp-prevent-duplicate-orders/#page"
+      },
+      "@id": "https://processace.com/en/resources/crm-erp-prevent-duplicate-orders/#main"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://processace.com/en/resources/crm-erp-prevent-duplicate-orders/#page",
+      "name": "Prevent duplicate orders between CRM and ERP | ProcessAce",
+      "description": "Distinguish a rejection from an unknown outcome and plan safer retries between CRM and ERP using a stable operation reference and destination checks.",
+      "url": "https://processace.com/en/resources/crm-erp-prevent-duplicate-orders/",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://processace.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://processace.com/en/resources/crm-erp-prevent-duplicate-orders/#main"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+    <a class="skip" href="#contenido">Skip to content</a>
+    <header>
+      <a class="logo" href="/en/"
+        ><img src="/assets/processace-logo-white.png" width="42" height="42" alt="" />ProcessAce</a
+      >
+      <nav aria-label="Solutions">
+        <a href="/en/">PPI</a><a href="/en/pdms/">PDMS</a><a href="/en/consulting/">Consulting</a><a href="/en/resources/" aria-current="location">Resources</a>
+      </nav>
+      <a class="language" href="/recursos/crm-erp-evitar-pedidos-duplicados/" hreflang="es" aria-label="Switch to Spanish" title="Switch to Spanish">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+          <path d="M2 12h20" /></svg
+        >ES
+      </a>
+      <button class="toggle" type="button" hidden aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        ☰
+      </button>
+      <nav id="menu" aria-label="Sections">
+        <a href="/en/#como">How it works</a><a href="/en/#casos">Use cases</a><a href="/en/#planes">Plans</a
+        ><a class="btn" href="/en/#contacto">Request a demo <span class="arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="contenido" class="library">
+<section class="intro"><a class="back" href="/en/resources/">← Resources</a>
+<small>Systems integration · 3 min</small><h1>The CRM sent the sale but the ERP timed out. How do you avoid a duplicate order?</h1><p>ProcessAce Consulting SpA</p></section>
+<div class="reading"><article><p>A sales rep confirms a sale. The CRM sends the request and a few seconds later shows a timeout. If support asks the rep to press Send again, the ERP could create a second order.</p>
+<p><strong>A timeout means the sender did not receive a response in time.</strong> The ERP may have created the order before the response was lost. First find out what happened at the destination.</p>
+<h2 id="sec1">Give the operation a stable identity</h2>
+<p>In this fictional example, sale V-2048 generates an order for company A. The integration records A-V2048-P01 before the first send. Each attempt gets its own technical ID while retaining the reference for the same intended order.</p>
+<p>If the sale is split into two legitimate orders, the second needs a distinct reference such as A-V2048-P02. Using only the sale number could block a valid order. Generating a new order reference for each retry would make repeats harder to recognize.</p>
+<h2 id="sec2">Let the evidence guide the next step</h2>
+<div class="grid" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Evidence</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The ERP returns an ID and the details match.</td>
+<td>Confirmed</td>
+<td>Save the ID and update the CRM.</td>
+</tr>
+<tr class="even">
+<td>The ERP confirms rejection without creating the order.</td>
+<td>Rejected</td>
+<td>Correct the data and follow the ERP resubmission rules.</td>
+</tr>
+<tr class="odd">
+<td>The response was lost and a lookup returns nothing yet.</td>
+<td>Unknown</td>
+<td>Check whether processing or indexing is delayed. Keep the case pending.</td>
+</tr>
+<tr class="even">
+<td>There are several matches or the amounts differ.</td>
+<td>Under review</td>
+<td>Pause resubmission and assign someone to reconcile the records.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec3">When is a retry safe?</h2>
+<p>An idempotent operation lets you repeat the same intent without duplicating its effect. If the ERP interface supports an idempotency key, confirm which operations it covers, how long the key is retained and what happens when the payload changes. Reuse the key only under those conditions.</p>
+<p>Recording a reference in the CRM helps investigations, but it cannot force the ERP to reject duplicates. Without a destination guarantee, two concurrent senders could both look up the order before either creates it. Coordinate retries by operation and retain manual review when the outcome remains unclear.</p>
+<h2 id="sec4">An acceptance test to request from your vendor</h2>
+<p>In a test environment, simulate an ERP that creates the order but never returns the response. Start recovery from the CRM. Verify that only one order exists, both systems retain the same reference, and the history distinguishes each attempt. Repeat with two concurrent retries and with a legitimate second order for the same sale.</p>
+<p>Technical reference · <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">AWS Builders’ Library on retries and idempotency</a></p>
+<a class="cta" href="/en/consulting/systems-integration/">Explore the CRM-to-ERP integration example ↗</a></article>
+<aside><div><small>In this guide</small><nav aria-label="In this guide"><a href="#sec1">Give the operation a stable identity</a><a href="#sec2">Let the evidence guide the next step</a><a href="#sec3">When is a retry safe?</a><a href="#sec4">An acceptance test to request from your vendor</a></nav></div></aside></div>
+<section class="related"><h2>Keep reading</h2><div class="cards"><a class="card" data-topic="1" href="/en/resources/compare-packing-list-bill-of-lading/">
+<svg viewBox="0 0 360 108" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><rect x="73" y="16" width="73" height="76" rx="7"/><rect x="214" y="16" width="73" height="76" rx="7"/><path d="M88 31h37m105 0h37M163 48h34m-34 12h34m-27 10 20-32"/><text x="110" y="73">48</text><text x="250" y="73">46</text></g></svg>
+<div><small>PDMS · Document management</small><h3>The packing list says 48 packages and the bill of lading says 46. What should you check first?</h3><p>Investigate a package count mismatch between a packing list and a bill of lading. Check extraction errors, units, shipment scope and document versions.</p></div>
+<div class="end">Read guide ↗ <span>2 min</span></div></a>
+<a class="card" data-topic="2" href="/en/resources/prioritize-projects-it-steering-committee/">
+<svg viewBox="0 0 360 108" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><path d="M68 23v64h222M86 68h56m-56-17h116M86 34h87M230 30l14 14 32-32"/><circle cx="142" cy="68" r="4"/><circle cx="202" cy="51" r="4"/></g></svg>
+<div><small>Fractional CIO</small><h3>How to prioritize projects when the IT steering committee can fund only one</h3><p>Compare three investments using impact, urgency and delivery capacity. Work through a scoring example and record the committee’s decision with a reusable template.</p></div>
+<div class="end">Read guide ↗ <span>2 min</span></div></a></div></section>
+</main>
+    <footer>
+      <div class="foot">
+        <div>
+          <a class="logo" href="/en/"
+            ><img src="/assets/processace-logo-white.png" width="42" height="42" alt="" />ProcessAce</a
+          >
+          <p>Processes and documents</p>
+        </div>
+        <div>
+          <b>Solutions</b><a href="/en/">PPI</a><a href="/en/pdms/">PDMS</a
+          ><a href="/en/consulting/">Consulting</a><a href="/en/resources/">Resources</a>
+        </div>
+        <div>
+          <b>Explore</b><a href="/en/#como">How it works</a><a href="/en/#casos">Use cases</a
+          ><a href="/en/#planes">Plans</a>
+        </div>
+        <div>
+          <b>Contact</b><a href="/en/about/">About ProcessAce</a><a href="/en/#contacto">Request a demo</a>
+        </div>
+      </div>
+      <div class="fine">
+        <span>© 2026 ProcessAce Solutions</span>
+        <a href="/en/privacy/">Privacy</a>
+        <a href="/en/terms/">Terms of use</a>
+        <button type="button" class="preferences" hidden>Cookie settings</button>
+        <noscript><a href="/en/privacy/#cookies">Cookies</a></noscript>
+      </div>
+    </footer>
+  </body>
+</html>

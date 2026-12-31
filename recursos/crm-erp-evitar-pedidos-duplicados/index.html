@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo evitar pedidos duplicados entre CRM y ERP | ProcessAce</title>
+<meta name="description" content="Aprende a distinguir un rechazo de un resultado incierto y a diseñar reintentos seguros entre el CRM y el ERP con una referencia de operación estable.">
+<link rel="canonical" href="https://processace.com/recursos/crm-erp-evitar-pedidos-duplicados/">
+<link rel="alternate" hreflang="es" href="https://processace.com/recursos/crm-erp-evitar-pedidos-duplicados/">
+<link rel="alternate" hreflang="en" href="https://processace.com/en/resources/crm-erp-prevent-duplicate-orders/">
+<link rel="alternate" hreflang="x-default" href="https://processace.com/recursos/crm-erp-evitar-pedidos-duplicados/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://processace.com/recursos/crm-erp-evitar-pedidos-duplicados/">
+<meta property="og:title" content="Cómo evitar pedidos duplicados entre CRM y ERP | ProcessAce">
+<meta property="og:description" content="Aprende a distinguir un rechazo de un resultado incierto y a diseñar reintentos seguros entre el CRM y el ERP con una referencia de operación estable.">
+<meta property="og:image" content="https://processace.com/assets/social/systems-integration-es-v1.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cómo evitar pedidos duplicados entre CRM y ERP | ProcessAce">
+<meta name="twitter:description" content="Aprende a distinguir un rechazo de un resultado incierto y a diseñar reintentos seguros entre el CRM y el ERP con una referencia de operación estable.">
+<meta name="twitter:image" content="https://processace.com/assets/social/systems-integration-es-v1.png">
+<link rel="icon" href="/assets/favicon.ico">
+<link rel="stylesheet" href="/styles/styles.css">
+<link rel="stylesheet" href="/styles/resources.css">
+<script defer src="/scripts/site.js"></script>
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://processace.com/#organization",
+      "@type": "Organization",
+      "name": "ProcessAce",
+      "legalName": "ProcessAce Solutions SpA",
+      "url": "https://processace.com/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "CL"
+      }
+    },
+    {
+      "@id": "https://processace.com/#website",
+      "@type": "WebSite",
+      "name": "ProcessAce",
+      "url": "https://processace.com/",
+      "publisher": {
+        "@id": "https://processace.com/#organization"
+      },
+      "inLanguage": [
+        "es",
+        "en"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://processace.com/#consulting",
+      "name": "ProcessAce Consulting",
+      "legalName": "ProcessAce Consulting SpA",
+      "url": "https://processace.com/consultoria/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Recursos",
+          "item": "https://processace.com/recursos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "El CRM envió la venta y el ERP no respondió. ¿Cómo evitar un pedido duplicado?",
+          "item": "https://processace.com/recursos/crm-erp-evitar-pedidos-duplicados/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "El CRM envió la venta y el ERP no respondió. ¿Cómo evitar un pedido duplicado?",
+      "articleSection": "Integración de sistemas",
+      "description": "Aprende a distinguir un rechazo de un resultado incierto y a diseñar reintentos seguros entre el CRM y el ERP con una referencia de operación estable.",
+      "image": "https://processace.com/assets/social/systems-integration-es-v1.png",
+      "inLanguage": "es",
+      "url": "https://processace.com/recursos/crm-erp-evitar-pedidos-duplicados/",
+      "publisher": {
+        "@id": "https://processace.com/#consulting"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://processace.com/recursos/crm-erp-evitar-pedidos-duplicados/#page"
+      },
+      "@id": "https://processace.com/recursos/crm-erp-evitar-pedidos-duplicados/#main"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://processace.com/recursos/crm-erp-evitar-pedidos-duplicados/#page",
+      "name": "Cómo evitar pedidos duplicados entre CRM y ERP | ProcessAce",
+      "description": "Aprende a distinguir un rechazo de un resultado incierto y a diseñar reintentos seguros entre el CRM y el ERP con una referencia de operación estable.",
+      "url": "https://processace.com/recursos/crm-erp-evitar-pedidos-duplicados/",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://processace.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://processace.com/recursos/crm-erp-evitar-pedidos-duplicados/#main"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+    <a class="skip" href="#contenido">Ir al contenido</a>
+    <header>
+      <a class="logo" href="/"
+        ><img src="/assets/processace-logo-white.png" width="42" height="42" alt="" />ProcessAce</a
+      >
+      <nav aria-label="Soluciones">
+        <a href="/">PPI</a><a href="/pdms/">PDMS</a><a href="/consultoria/">Consultoría</a><a href="/recursos/" aria-current="location">Recursos</a>
+      </nav>
+      <a class="language" href="/en/resources/crm-erp-prevent-duplicate-orders/" hreflang="en" aria-label="Cambiar a inglés" title="Cambiar a inglés">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+          <path d="M2 12h20" /></svg
+        >EN
+      </a>
+      <button class="toggle" type="button" hidden aria-expanded="false" aria-controls="menu" aria-label="Menú">
+        ☰
+      </button>
+      <nav id="menu" aria-label="Secciones">
+        <a href="/#como">Cómo funciona</a><a href="/#casos">Casos de uso</a><a href="/#planes">Planes</a
+        ><a class="btn" href="/#contacto">Solicitar demo <span class="arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="contenido" class="library">
+<section class="intro"><a class="back" href="/recursos/">← Recursos</a>
+<small>Integración de sistemas · 3 min</small><h1>El CRM envió la venta y el ERP no respondió. ¿Cómo evitar un pedido duplicado?</h1><p>ProcessAce Consulting SpA</p></section>
+<div class="reading"><article><p>El vendedor confirma la venta. El CRM envía la solicitud y, unos segundos después, aparece un mensaje de tiempo de espera agotado. Si la mesa de ayuda pide que el vendedor pulse “Enviar” otra vez, el ERP podría crear un segundo pedido.</p>
+<p><strong>Un tiempo de espera agotado significa que el emisor no recibió una respuesta a tiempo.</strong> El ERP pudo haber creado el pedido antes de que se perdiera la respuesta. El primer paso es averiguar qué ocurrió en destino.</p>
+<h2 id="sec1">Define una identidad para la operación</h2>
+<p>En este ejemplo ficticio, la venta V-2048 genera un pedido para la empresa A. La integración registra la referencia A-V2048-P01 antes del primer envío. Cada intento lleva su propio identificador técnico, pero conserva la referencia del mismo pedido.</p>
+<p>Si la venta se divide en dos pedidos legítimos, el segundo necesita otra referencia, por ejemplo A-V2048-P02. Usar solo el número de venta podría bloquear una operación válida. Usar un número nuevo en cada reintento impediría reconocer la repetición.</p>
+<h2 id="sec2">Decide según la evidencia disponible</h2>
+<div class="grid" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Evidencia</th>
+<th>Estado</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>El ERP devuelve un identificador y los datos coinciden.</td>
+<td>Confirmado</td>
+<td>Guardar el identificador y actualizar el CRM.</td>
+</tr>
+<tr class="even">
+<td>El ERP confirma que rechazó la solicitud sin crear el pedido.</td>
+<td>Rechazado</td>
+<td>Corregir el dato y seguir las reglas de reenvío del ERP.</td>
+</tr>
+<tr class="odd">
+<td>Se perdió la respuesta y la búsqueda aún no devuelve resultados.</td>
+<td>Incierto</td>
+<td>Verificar si el pedido sigue en curso o tarda en aparecer. Mantener el caso pendiente.</td>
+</tr>
+<tr class="even">
+<td>Hay más de una coincidencia o los importes difieren.</td>
+<td>En revisión</td>
+<td>Detener el reenvío y asignar la conciliación a una persona.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec3">¿Cuándo es seguro reintentar?</h2>
+<p>Una operación idempotente permite repetir la misma intención sin duplicar su efecto. Si la interfaz del ERP admite una clave de idempotencia, confirma qué operaciones cubre, durante cuánto tiempo la conserva y qué sucede si cambian los datos. Reutiliza la clave solo dentro de esas condiciones.</p>
+<p>Guardar una referencia en el CRM ayuda a investigar, pero no obliga al ERP a rechazar duplicados. Si el destino no garantiza esa protección, dos envíos simultáneos podrían consultar primero y crear después. Coordina los reintentos por operación y mantén la revisión manual cuando el resultado siga siendo incierto.</p>
+<h2 id="sec4">Una prueba de aceptación para pedir al proveedor</h2>
+<p>En un ambiente de pruebas, simula que el ERP crea el pedido y que la respuesta no llega. Inicia la recuperación desde el CRM. Comprueba que existe un único pedido, que ambos sistemas conservan la misma referencia y que el historial distingue los intentos. Repite la prueba con dos reintentos concurrentes y con un segundo pedido legítimo de la misma venta.</p>
+<p>Referencia técnica · <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">AWS Builders’ Library sobre reintentos e idempotencia</a></p>
+<a class="cta" href="/consultoria/integracion-de-sistemas/">Explorar el ejemplo de integración CRM–ERP ↗</a></article>
+<aside><div><small>En esta guía</small><nav aria-label="En esta guía"><a href="#sec1">Define una identidad para la operación</a><a href="#sec2">Decide según la evidencia disponible</a><a href="#sec3">¿Cuándo es seguro reintentar?</a><a href="#sec4">Una prueba de aceptación para pedir al proveedor</a></nav></div></aside></div>
+<section class="related"><h2>Sigue leyendo</h2><div class="cards"><a class="card" data-topic="1" href="/recursos/comparar-packing-list-conocimiento-embarque/">
+<svg viewBox="0 0 360 108" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><rect x="73" y="16" width="73" height="76" rx="7"/><rect x="214" y="16" width="73" height="76" rx="7"/><path d="M88 31h37m105 0h37M163 48h34m-34 12h34m-27 10 20-32"/><text x="110" y="73">48</text><text x="250" y="73">46</text></g></svg>
+<div><small>PDMS · Gestión documental</small><h3>La lista de empaque dice 48 bultos y el conocimiento de embarque dice 46. ¿Qué revisar primero?</h3><p>Revisa una diferencia de bultos entre packing list y conocimiento de embarque. Distingue errores de extracción, unidades distintas y cambios de versión.</p></div>
+<div class="end">Leer guía ↗ <span>2 min</span></div></a>
+<a class="card" data-topic="2" href="/recursos/priorizar-proyectos-comite-ti/">
+<svg viewBox="0 0 360 108" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><path d="M68 23v64h222M86 68h56m-56-17h116M86 34h87M230 30l14 14 32-32"/><circle cx="142" cy="68" r="4"/><circle cx="202" cy="51" r="4"/></g></svg>
+<div><small>CIO fraccional</small><h3>Cómo priorizar proyectos cuando el comité de TI solo puede financiar uno</h3><p>Compara tres inversiones con una matriz de impacto, urgencia y capacidad. Incluye un ejemplo calculado y una minuta para registrar la decisión del comité.</p></div>
+<div class="end">Leer guía ↗ <span>3 min</span></div></a></div></section>
+</main>
+    <footer>
+      <div class="foot">
+        <div>
+          <a class="logo" href="/"
+            ><img src="/assets/processace-logo-white.png" width="42" height="42" alt="" />ProcessAce</a
+          >
+          <p>Procesos y documentos</p>
+        </div>
+        <div>
+          <b>Soluciones</b><a href="/">PPI</a><a href="/pdms/">PDMS</a><a href="/consultoria/">Consultoría</a><a href="/recursos/">Recursos</a>
+        </div>
+        <div>
+          <b>Explorar</b><a href="/#como">Cómo funciona</a><a href="/#casos">Casos de uso</a
+          ><a href="/#planes">Planes</a>
+        </div>
+        <div><b>Contacto</b><a href="/empresa/">Sobre ProcessAce</a><a href="/#contacto">Solicitar demo</a></div>
+      </div>
+      <div class="fine">
+        <span>© 2026 ProcessAce Solutions</span>
+        <a href="/privacidad/">Privacidad</a>
+        <a href="/terminos/">Términos de uso</a>
+        <button type="button" class="preferences" hidden>Configurar cookies</button>
+        <noscript><a href="/privacidad/#cookies">Cookies</a></noscript>
+      </div>
+    </footer>
+  </body>
+</html>

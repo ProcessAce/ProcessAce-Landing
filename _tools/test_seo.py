@@ -18,6 +18,12 @@ PAIRS = [("", "en/"), ("pdms/", "en/pdms/"), ("empresa/", "en/about/"),
          ("privacidad/", "en/privacy/"), ("terminos/", "en/terms/")]
 
 
+from resources import GUIDES
+
+PAIRS.append(("recursos/", "en/resources/"))
+PAIRS.extend((g["es"]["url"][1:], g["en"]["url"][1:]) for g in GUIDES)
+
+
 class Page(HTMLParser):
     def __init__(self, route):
         super().__init__()
@@ -70,7 +76,15 @@ class Discovery(unittest.TestCase):
                         links.append(urljoin(url, href))
                 graph = json.loads(p.one("script", type="application/ld+json")["text"])["@graph"]
                 entities = {item["@type"]: item for item in graph}
-                page = entities["AboutPage" if es == "empresa/" else "WebPage"]
+                if es.startswith("recursos/"):
+                    self.assertEqual(p.one("meta", property="og:url")["content"], url)
+                    self.assertEqual(p.one("a", **{"class":"language"})["href"], "/" + (es if lang=="en" else en))
+                    if es == "recursos/":
+                        self.assertEqual(len(entities["ItemList"]["itemListElement"]), 5)
+                    else:
+                        self.assertEqual(entities["Article"]["headline"], p.one("h1")["text"])
+                        self.assertEqual(entities["BreadcrumbList"]["itemListElement"][-1]["item"], url)
+                page = entities["CollectionPage" if es == "recursos/" else "AboutPage" if es == "empresa/" else "WebPage"]
                 self.assertEqual(page["url"], url)
                 self.assertEqual(page["inLanguage"], lang)
                 self.assertEqual(page["name"], p.one("title")["text"])
