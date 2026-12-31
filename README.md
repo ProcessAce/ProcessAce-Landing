@@ -90,9 +90,23 @@ python3 _tools/test_site.py
 ```
 
 Después del despliegue, verifica por HTTPS /robots.txt, /llms.txt y /sitemap.xml.
-Comprueba las dieciocho URL canónicas y el JSON-LD publicado en validator.schema.org.
+Comprueba las treinta URL canónicas y el JSON-LD publicado en validator.schema.org.
 Con acceso de propietario, envía https://processace.com/sitemap.xml a Google
 Search Console y Bing Webmaster Tools. Inspecciona las portadas, PDMS, consultoría y la
 empresa en ambos idiomas. Comprueba el canonical seleccionado, la respuesta
 HTTP y la fecha del último rastreo. Solicita una nueva indexación si corresponde.
 No agregues tokens de verificación de ejemplo ni scripts de seguimiento.
+
+## Recursos en español e inglés
+
+Edita las parejas de guías en `_tools/guides/`. Cada archivo JSON contiene el
+icono, los textos en ambos idiomas y bloques HTML de confianza. Los índices de
+`rel` remiten a las otras guías en orden de archivo. Mantén los identificadores
+de sección equivalentes. El encabezado y el pie proceden de las páginas de empresa.
+Ejecuta `python3 _tools/resources.py` al editar las fuentes o esas páginas.
+Incluye el HTML resultante en el mismo commit. GitHub Pages lo sirve directamente.
+
+Comprueba la generación con `python3 _tools/resources.py --check`. Si agregas rutas,
+actualiza sitemap.xml, llms.txt, las imágenes por tema, filtros y enlaces comerciales.
+Ejecuta `python3 _tools/test_resources.py`
+para probar búsqueda, filtros, secciones y anchos de pantalla con Playwright. La prueba inicia su propio servidor local.

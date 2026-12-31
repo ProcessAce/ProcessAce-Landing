@@ -35,3 +35,21 @@
 - [About ProcessAce](https://processace.com/en/about/): Software by ProcessAce Solutions SpA and services by ProcessAce Consulting SpA.
 - [Privacy](https://processace.com/en/privacy/)
 - [Terms of use](https://processace.com/en/terms/)
+
+## Recursos
+
+- [Recursos de procesos, documentos y tecnología · ProcessAce](https://processace.com/recursos/)
+- [De la entrevista al diagrama BPMN](https://processace.com/recursos/de-entrevista-a-diagrama-bpmn/)
+- [Cómo comparar un packing list y un B/L](https://processace.com/recursos/comparar-packing-list-conocimiento-embarque/)
+- [Cómo priorizar proyectos de TI](https://processace.com/recursos/priorizar-proyectos-comite-ti/)
+- [Cómo medir el retrabajo en un proceso](https://processace.com/recursos/medir-retrabajo-antes-de-automatizar/)
+- [Cómo evitar pedidos duplicados entre CRM y ERP](https://processace.com/recursos/crm-erp-evitar-pedidos-duplicados/)
+
+## Resources
+
+- [Process, document and technology resources · ProcessAce](https://processace.com/en/resources/)
+- [From interview to BPMN diagram](https://processace.com/en/resources/from-interview-to-bpmn-diagram/)
+- [How to compare a packing list and a bill of lading](https://processace.com/en/resources/compare-packing-list-bill-of-lading/)
+- [How to prioritize IT projects](https://processace.com/en/resources/prioritize-projects-it-steering-committee/)
+- [How to measure process rework](https://processace.com/en/resources/measure-rework-before-automation/)
+- [Prevent duplicate orders between CRM and ERP](https://processace.com/en/resources/crm-erp-prevent-duplicate-orders/)

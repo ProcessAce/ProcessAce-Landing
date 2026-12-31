@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De la entrevista al diagrama BPMN | ProcessAce</title>
+<meta name="description" content="Aprende a documentar una aprobación de compras con cinco preguntas, un flujo BPMN y una prueba para detectar excepciones antes de automatizar.">
+<link rel="canonical" href="https://processace.com/recursos/de-entrevista-a-diagrama-bpmn/">
+<link rel="alternate" hreflang="es" href="https://processace.com/recursos/de-entrevista-a-diagrama-bpmn/">
+<link rel="alternate" hreflang="en" href="https://processace.com/en/resources/from-interview-to-bpmn-diagram/">
+<link rel="alternate" hreflang="x-default" href="https://processace.com/recursos/de-entrevista-a-diagrama-bpmn/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://processace.com/recursos/de-entrevista-a-diagrama-bpmn/">
+<meta property="og:title" content="De la entrevista al diagrama BPMN | ProcessAce">
+<meta property="og:description" content="Aprende a documentar una aprobación de compras con cinco preguntas, un flujo BPMN y una prueba para detectar excepciones antes de automatizar.">
+<meta property="og:image" content="https://processace.com/assets/social/ppi-es-v1.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="De la entrevista al diagrama BPMN | ProcessAce">
+<meta name="twitter:description" content="Aprende a documentar una aprobación de compras con cinco preguntas, un flujo BPMN y una prueba para detectar excepciones antes de automatizar.">
+<meta name="twitter:image" content="https://processace.com/assets/social/ppi-es-v1.png">
+<link rel="icon" href="/assets/favicon.ico">
+<link rel="stylesheet" href="/styles/styles.css">
+<link rel="stylesheet" href="/styles/resources.css">
+<script defer src="/scripts/site.js"></script>
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://processace.com/#organization",
+      "@type": "Organization",
+      "name": "ProcessAce",
+      "legalName": "ProcessAce Solutions SpA",
+      "url": "https://processace.com/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "CL"
+      }
+    },
+    {
+      "@id": "https://processace.com/#website",
+      "@type": "WebSite",
+      "name": "ProcessAce",
+      "url": "https://processace.com/",
+      "publisher": {
+        "@id": "https://processace.com/#organization"
+      },
+      "inLanguage": [
+        "es",
+        "en"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://processace.com/#consulting",
+      "name": "ProcessAce Consulting",
+      "legalName": "ProcessAce Consulting SpA",
+      "url": "https://processace.com/consultoria/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Recursos",
+          "item": "https://processace.com/recursos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cómo pasar de una entrevista a un diagrama BPMN que el equipo pueda validar",
+          "item": "https://processace.com/recursos/de-entrevista-a-diagrama-bpmn/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Cómo pasar de una entrevista a un diagrama BPMN que el equipo pueda validar",
+      "articleSection": "PPI · Inteligencia de procesos",
+      "description": "Aprende a documentar una aprobación de compras con cinco preguntas, un flujo BPMN y una prueba para detectar excepciones antes de automatizar.",
+      "image": "https://processace.com/assets/social/ppi-es-v1.png",
+      "inLanguage": "es",
+      "url": "https://processace.com/recursos/de-entrevista-a-diagrama-bpmn/",
+      "publisher": {
+        "@id": "https://processace.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://processace.com/recursos/de-entrevista-a-diagrama-bpmn/#page"
+      },
+      "@id": "https://processace.com/recursos/de-entrevista-a-diagrama-bpmn/#main"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://processace.com/recursos/de-entrevista-a-diagrama-bpmn/#page",
+      "name": "De la entrevista al diagrama BPMN | ProcessAce",
+      "description": "Aprende a documentar una aprobación de compras con cinco preguntas, un flujo BPMN y una prueba para detectar excepciones antes de automatizar.",
+      "url": "https://processace.com/recursos/de-entrevista-a-diagrama-bpmn/",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://processace.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://processace.com/recursos/de-entrevista-a-diagrama-bpmn/#main"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+    <a class="skip" href="#contenido">Ir al contenido</a>
+    <header>
+      <a class="logo" href="/"
+        ><img src="/assets/processace-logo-white.png" width="42" height="42" alt="" />ProcessAce</a
+      >
+      <nav aria-label="Soluciones">
+        <a href="/">PPI</a><a href="/pdms/">PDMS</a><a href="/consultoria/">Consultoría</a><a href="/recursos/" aria-current="location">Recursos</a>
+      </nav>
+      <a class="language" href="/en/resources/from-interview-to-bpmn-diagram/" hreflang="en" aria-label="Cambiar a inglés" title="Cambiar a inglés">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+          <path d="M2 12h20" /></svg
+        >EN
+      </a>
+      <button class="toggle" type="button" hidden aria-expanded="false" aria-controls="menu" aria-label="Menú">
+        ☰
+      </button>
+      <nav id="menu" aria-label="Secciones">
+        <a href="/#como">Cómo funciona</a><a href="/#casos">Casos de uso</a><a href="/#planes">Planes</a
+        ><a class="btn" href="/#contacto">Solicitar demo <span class="arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="contenido" class="library">
+<section class="intro"><a class="back" href="/recursos/">← Recursos</a>
+<small>PPI · Inteligencia de procesos · 3 min</small><h1>Cómo pasar de una entrevista a un diagrama BPMN que el equipo pueda validar</h1><p>ProcessAce Solutions SpA</p></section>
+<div class="reading"><article><p>“Primero revisamos la solicitud y después la aprobamos”. Esa frase parece suficiente para dibujar dos tareas. Pero ¿qué pasa cuando falta el centro de costo? Si el diagrama termina en la aprobación, acaba de dejar fuera el trabajo de quien corrige la solicitud y de quien vuelve a revisarla.</p>
+<p>Para crear un primer diagrama BPMN, elige una operación terminada, reconstruye sus decisiones y comprueba el resultado con una segunda operación que haya seguido otro camino. El siguiente ejemplo de compras es ficticio.</p>
+<h2 id="sec1">Cinco preguntas para reconstruir una compra</h2>
+<p>Pide a la persona entrevistada que abra una solicitud reciente sin datos sensibles. Anota los verbos que utiliza y las evidencias que consulta. Si dice “el sistema lo valida”, pregúntale qué vería en pantalla si la validación fallara.</p>
+<ol type="1">
+<li>¿Qué recibiste y cómo supiste que te tocaba actuar?</li>
+<li>¿Qué dato comprobaste antes de continuar?</li>
+<li>¿Qué condición hizo que la compra necesitara otra autorización?</li>
+<li>Cuando faltó información, ¿quién la corrigió y a qué paso volvió la solicitud?</li>
+<li>¿Qué registro demuestra que el proceso terminó?</li>
+</ol>
+<h2 id="sec2">Traduce el relato a un flujo comprobable</h2>
+<p>En este ejemplo, el alcance empieza al recibir la solicitud y termina al comunicar una decisión. La emisión de la orden de compra queda fuera. Dibuja un carril para cada rol que realiza tareas y utiliza una pregunta en cada punto donde el camino se divide.</p>
+<div class="grid" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Paso</th>
+<th>Responsable</th>
+<th>Camino siguiente</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Revisar datos</td>
+<td>Compras</td>
+<td>Si falta un dato, pedir corrección. Si está completa, evaluar el monto.</td>
+</tr>
+<tr class="even">
+<td>Corregir solicitud</td>
+<td>Solicitante</td>
+<td>Volver a la revisión inicial.</td>
+</tr>
+<tr class="odd">
+<td>Evaluar monto</td>
+<td>Compras</td>
+<td>Hasta el límite delegado, decidir. Sobre el límite, derivar a gerencia.</td>
+</tr>
+<tr class="even">
+<td>Resolver y comunicar</td>
+<td>Quien tenga atribuciones</td>
+<td>Registrar aprobación o rechazo y avisar al solicitante.</td>
+</tr>
+</tbody>
+</table></div>
+<p>En BPMN, las dos salidas de “¿Está completa?” son excluyentes. La flecha que sale de la corrección debe volver a la revisión. Si una persona afirma que se reinicia todo el trámite y otra dice que solo se valida el dato faltante, conserva la discrepancia como pregunta abierta.</p>
+<h2 id="sec3">La prueba del monto exacto</h2>
+<p>Supón que el límite delegado es 1.000. Recorre el diagrama con solicitudes por 999, 1.000 y 1.001. En este ejemplo, las dos primeras quedan en Compras. La tercera va a gerencia. Después repite el recorrido con una solicitud incompleta que vuelve corregida por un monto mayor.</p>
+<p><strong>El mapa está listo para revisión cuando cada participante puede señalar qué recibe, qué decide y dónde queda la evidencia.</strong> Con ProcessAce Process Intelligence (PPI) puedes usar la entrevista para crear un primer mapa y contrastarlo con la matriz de responsabilidades RACI. La regla del monto debe confirmarla quien tenga autoridad para hacerlo.</p>
+<p>Referencia técnica · <a href="https://www.omg.org/spec/BPMN/2.0.2/">Especificación BPMN 2.0.2 de OMG</a></p>
+<a class="cta" href="/#ejemplo">Revisar el ejemplo de compras en PPI ↗</a></article>
+<aside><div><small>En esta guía</small><nav aria-label="En esta guía"><a href="#sec1">Cinco preguntas para reconstruir una compra</a><a href="#sec2">Traduce el relato a un flujo comprobable</a><a href="#sec3">La prueba del monto exacto</a></nav></div></aside></div>
+<section class="related"><h2>Sigue leyendo</h2><div class="cards"><a class="card" data-topic="3" href="/recursos/medir-retrabajo-antes-de-automatizar/">
+<svg viewBox="0 0 360 108" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><path d="M54 30h240M54 79h60" stroke-width="10"/><text x="245" y="85">30 h</text><path d="M181 51v32l-10-10m10 10 10-10"/></g></svg>
+<div><small>Transformación de procesos</small><h3>Cómo medir el retrabajo antes de automatizar un proceso</h3><p>Calcula las horas dedicadas a corregir solicitudes y diseña un piloto para saber si conviene simplificar el formulario antes de automatizarlo.</p></div>
+<div class="end">Leer guía ↗ <span>3 min</span></div></a>
+<a class="card" data-topic="2" href="/recursos/priorizar-proyectos-comite-ti/">
+<svg viewBox="0 0 360 108" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><path d="M68 23v64h222M86 68h56m-56-17h116M86 34h87M230 30l14 14 32-32"/><circle cx="142" cy="68" r="4"/><circle cx="202" cy="51" r="4"/></g></svg>
+<div><small>CIO fraccional</small><h3>Cómo priorizar proyectos cuando el comité de TI solo puede financiar uno</h3><p>Compara tres inversiones con una matriz de impacto, urgencia y capacidad. Incluye un ejemplo calculado y una minuta para registrar la decisión del comité.</p></div>
+<div class="end">Leer guía ↗ <span>3 min</span></div></a></div></section>
+</main>
+    <footer>
+      <div class="foot">
+        <div>
+          <a class="logo" href="/"
+            ><img src="/assets/processace-logo-white.png" width="42" height="42" alt="" />ProcessAce</a
+          >
+          <p>Procesos y documentos</p>
+        </div>
+        <div>
+          <b>Soluciones</b><a href="/">PPI</a><a href="/pdms/">PDMS</a><a href="/consultoria/">Consultoría</a><a href="/recursos/">Recursos</a>
+        </div>
+        <div>
+          <b>Explorar</b><a href="/#como">Cómo funciona</a><a href="/#casos">Casos de uso</a
+          ><a href="/#planes">Planes</a>
+        </div>
+        <div><b>Contacto</b><a href="/empresa/">Sobre ProcessAce</a><a href="/#contacto">Solicitar demo</a></div>
+      </div>
+      <div class="fine">
+        <span>© 2026 ProcessAce Solutions</span>
+        <a href="/privacidad/">Privacidad</a>
+        <a href="/terminos/">Términos de uso</a>
+        <button type="button" class="preferences" hidden>Configurar cookies</button>
+        <noscript><a href="/privacidad/#cookies">Cookies</a></noscript>
+      </div>
+    </footer>
+  </body>
+</html>
