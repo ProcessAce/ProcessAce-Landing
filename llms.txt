@@ -1,6 +1,6 @@
 # ProcessAce
 
-> ProcessAce Solutions SpA es una empresa chilena de software. PPI ayuda a documentar y mejorar procesos. PDMS permite comparar datos entre documentos y revisar discrepancias.
+> ProcessAce Solutions SpA es una empresa chilena de software. PPI ayuda a documentar y mejorar procesos. PDMS permite comparar datos entre documentos y revisar discrepancias. ProcessAce Consulting SpA ofrece consultoría tecnológica y ejecución de proyectos.
 
 ## Español
 
@@ -10,7 +10,9 @@
 - [ProcessAce Document Management System (PDMS)](https://processace.com/pdms/): Extrae y valida datos de documentos empresariales con revisión humana.
 - [Ejemplo de PDMS](https://processace.com/pdms/#ejemplo): Compara bultos entre una lista de empaque y un conocimiento de embarque.
 - [Preguntas sobre PDMS](https://processace.com/pdms/#faq): Cómo revisar discrepancias y reutilizar datos validados.
-- [Sobre ProcessAce](https://processace.com/empresa/): Empresa, productos y solicitudes de demostración.
+- [ProcessAce Consulting SpA](https://processace.com/consultoria/): CIO fraccional, gobierno de TI, transformación de procesos e integración de sistemas.
+- [Experiencia profesional](https://processace.com/consultoria/#casos): Proyectos de consultoría y desarrollo.
+- [Sobre ProcessAce](https://processace.com/empresa/): Software de ProcessAce Solutions SpA y servicios de ProcessAce Consulting SpA.
 - [Privacidad](https://processace.com/privacidad/)
 - [Términos de uso](https://processace.com/terminos/)
 
@@ -22,6 +24,8 @@
 - [ProcessAce Document Management System (PDMS)](https://processace.com/en/pdms/): Extract and validate business document data with human review.
 - [PDMS example](https://processace.com/en/pdms/#ejemplo): Compare package counts on a packing list and a bill of lading.
 - [PDMS FAQ](https://processace.com/en/pdms/#faq): Resolve discrepancies and reuse validated data.
-- [About ProcessAce](https://processace.com/en/about/): Chilean software company, products and demo requests.
+- [ProcessAce Consulting SpA](https://processace.com/en/consulting/): Fractional CIO, IT governance, process transformation and systems integration.
+- [Professional experience](https://processace.com/en/consulting/#casos): Consulting and engineering projects.
+- [About ProcessAce](https://processace.com/en/about/): Software by ProcessAce Solutions SpA and services by ProcessAce Consulting SpA.
 - [Privacy](https://processace.com/en/privacy/)
 - [Terms of use](https://processace.com/en/terms/)

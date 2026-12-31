@@ -32,7 +32,7 @@ def check_page(page, path):
     canonical = "https://processace.com" + ("/en" if english else "") + ("/pdms/" if pdms else "/")
     assert page.locator('link[rel=canonical]').get_attribute("href") == canonical
     assert page.evaluate("Array.from(document.links).every(a => !a.hash || a.pathname !== location.pathname || document.querySelector(a.hash))")
-    assert page.locator("#faq summary").count() == 3
+    assert page.locator("#faq summary").count() == 5
     page.locator("#faq summary").first.click()
     assert page.locator("#faq details[open] p").is_visible()
     for width in [1440, 1024, 921, 850, 768, 390, 320]:
@@ -46,7 +46,26 @@ def check_page(page, path):
     for link in page.locator("[data-interest]").all():
         link.click()
         assert page.input_value("select") == link.get_attribute("data-interest")
-    expected = page.input_value("select")
+    check_form(page, english, "PDMS" if pdms else "PPI")
+    print(path, "OK")
+
+
+def check_form(page, english, product):
+    consulting = product == "Consulting"
+    company = "ProcessAce Consulting SpA" if consulting else "ProcessAce Solutions SpA"
+    consent = (f"I authorize {company} to process my data to respond to this request, "
+               "as described in the privacy policy." if english else
+               f"Autorizo a {company} a tratar mis datos para responder a esta solicitud, "
+               "según la política de privacidad.")
+    assert page.locator(".consent").inner_text().strip() == consent
+    assert page.locator(".consent a").get_attribute("href") == (
+        "/en/privacy/" if english else "/privacidad/")
+    assert "web3forms" not in page.locator("form").inner_text().lower()
+    assert page.input_value("[name=access_key]") == shared_key
+    assert page.input_value("[name=producto]") == product
+    assert product in page.input_value("[name=subject]")
+    expected = company if consulting else page.input_value("select")
+    before = len(calls)
     page.click("form button")
     assert page.evaluate('!document.querySelector("form").checkValidity()')
     for key, value in [("name", "Example"), ("email", "test@example.com"),
@@ -54,15 +73,19 @@ def check_page(page, path):
         page.fill(f'[name="{key}"]', value)
     page.click("form button")
     assert page.locator("[name=consentimiento]").evaluate("e => e.validity.valueMissing")
+    assert len(calls) == before
     page.check("[name=consentimiento]")
     for word in (["We couldn’t", "Thank you"] if english else ["No pudimos", "Gracias"]):
         page.click("form button")
         page.get_by_text(word, exact=False).wait_for(timeout=3000)
         assert expected in calls[-1]
-        assert ("Contact v1.0 EN" if english else "Contacto v1.0") in calls[-1]
-        assert ("PDMS" if pdms else "PPI") in calls[-1]
+        assert ("Contact v1.1 EN" if english else "Contacto v1.1") in calls[-1]
+        assert company in calls[-1] and product in calls[-1]
+        if len(calls) == before + 1:
+            assert page.input_value("textarea") == "Test"
+    assert len(calls) == before + 2
+    assert not page.is_checked("[name=consentimiento]")
     assert page.input_value("textarea") == ""
-    print(path, "OK")
 
 
 def check_preferences(page):
@@ -108,9 +131,27 @@ def check_preferences(page):
     print("Preferences and legal pages OK")
 
 
+def check_consulting(page):
+    for path in ["/consultoria/", "/en/consulting/"]:
+        page.goto(origin + path)
+        assert page.locator("#casos article").count() == 6
+        assert page.locator("#delta").inner_text() == "75 h"
+        page.locator("#ratio").press("End")
+        assert page.locator("#delta").inner_text() == "0 h"
+        page.locator("#ratio").press("Home")
+        page.locator("#volume").press("End")
+        assert page.locator("#delta").inner_text() == "250 h"
+        assert page.locator("#after").inner_text() == "250 h"
+        check_form(page, path.startswith("/en/"), "Consulting")
+        print(path, "OK")
+        page.click('.guide a[href="#cio"]')
+        page.click("header .language")
+        assert page.url.endswith("/#cio")
+
+
 def check_languages(page):
     pairs = [("/", "/en/"), ("/ppi/", "/en/ppi/"), ("/pdms/", "/en/pdms/"),
-             ("/empresa/", "/en/about/"),
+             ("/empresa/", "/en/about/"), ("/consultoria/", "/en/consulting/"),
              ("/privacidad/", "/en/privacy/"), ("/terminos/", "/en/terms/")]
     for es, en in pairs:
         page.goto(origin + es)
@@ -153,9 +194,12 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright()
     page.route("**/*", intercept)
     check_preferences(page)
     check_languages(page)
+    shared_key = page.input_value("[name=access_key]")
+    assert shared_key
+    check_consulting(page)
     for path in ["/", "/ppi/", "/pdms/", "/es/", "/en/", "/en/ppi/", "/en/pdms/"]:
         check_page(page, path)
     assert not errors, errors
-    assert len(calls) == 14
+    assert len(calls) == 18
     browser.close()
     server.shutdown()

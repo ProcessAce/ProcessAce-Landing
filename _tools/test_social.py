@@ -26,9 +26,11 @@ class Metadata(HTMLParser):
 
 class SocialCards(TestCase):
     def test_pages(self):
-        for route in ("", "es", "ppi", "pdms", "en", "en/ppi", "en/pdms"):
+        for route in ("", "es", "ppi", "pdms", "en", "en/ppi", "en/pdms", "consultoria", "en/consulting"):
             with self.subTest(route=route):
                 product = "pdms" if route.endswith("pdms") else "ppi"
+                if route in ("consultoria", "en/consulting"):
+                    product = "consulting"
                 lang = "en" if route.startswith("en") else "es"
                 tags = Metadata(ROOT / route / "index.html").tags
                 path = f"assets/social/{product}-{lang}-v1.png"
@@ -38,7 +40,7 @@ class SocialCards(TestCase):
                 for field in ("title", "description", "image", "image:alt"):
                     self.assertTrue(tags["og:" + field])
                     self.assertEqual(tags["og:" + field], tags["twitter:" + field])
-                self.assertIn(product.upper(), tags["og:title"])
+                self.assertIn(product.upper(), tags["og:title"].upper())
                 data = (ROOT / path).read_bytes()
                 self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
                 size = unpack(">II", data[16:24])
