@@ -11,6 +11,9 @@
 - [Ejemplo de PDMS](https://processace.com/pdms/#ejemplo): Compara bultos entre una lista de empaque y un conocimiento de embarque.
 - [Preguntas sobre PDMS](https://processace.com/pdms/#faq): Cómo revisar discrepancias y reutilizar datos validados.
 - [ProcessAce Consulting SpA](https://processace.com/consultoria/): CIO fraccional, gobierno de TI, transformación de procesos e integración de sistemas.
+- [CIO fraccional y gobierno de TI](https://processace.com/consultoria/cio-fraccional/): Define quién decide en TI, cómo priorizar inversiones y cuándo escalar riesgos. Trabaja con un CIO fraccional junto a tu equipo directivo.
+- [Transformación y automatización de procesos](https://processace.com/consultoria/transformacion-de-procesos/): Mapea tu proceso, revisa los controles y elige qué automatizar. Diseña un piloto y compara tiempos, errores y retrabajo antes de ampliarlo.
+- [Desarrollo de software e integración de sistemas](https://processace.com/consultoria/integracion-de-sistemas/): Conecta tu CRM y ERP o desarrolla una plataforma a medida. Diseñamos integraciones en Azure y soluciones en AWS con trazabilidad y gestión de errores.
 - [Experiencia profesional](https://processace.com/consultoria/#casos): Proyectos de consultoría y desarrollo.
 - [Sobre ProcessAce](https://processace.com/empresa/): Software de ProcessAce Solutions SpA y servicios de ProcessAce Consulting SpA.
 - [Privacidad](https://processace.com/privacidad/)
@@ -25,6 +28,9 @@
 - [PDMS example](https://processace.com/en/pdms/#ejemplo): Compare package counts on a packing list and a bill of lading.
 - [PDMS FAQ](https://processace.com/en/pdms/#faq): Resolve discrepancies and reuse validated data.
 - [ProcessAce Consulting SpA](https://processace.com/en/consulting/): Fractional CIO, IT governance, process transformation and systems integration.
+- [Fractional CIO and IT governance](https://processace.com/en/consulting/fractional-cio/): Work with a fractional CIO to clarify IT decision rights, prioritize investments and decide when to escalate risks to senior leadership.
+- [Process transformation and automation](https://processace.com/en/consulting/process-transformation/): Map your workflow, review controls and choose what to automate. Test changes in a pilot and compare time, errors and rework before scaling.
+- [Software development and systems integration](https://processace.com/en/consulting/systems-integration/): Connect your CRM and ERP or build a custom platform. We design Azure integrations and AWS solutions with traceable transactions and error handling.
 - [Professional experience](https://processace.com/en/consulting/#casos): Consulting and engineering projects.
 - [About ProcessAce](https://processace.com/en/about/): Software by ProcessAce Solutions SpA and services by ProcessAce Consulting SpA.
 - [Privacy](https://processace.com/en/privacy/)
